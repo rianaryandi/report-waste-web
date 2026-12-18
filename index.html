@@ -4,107 +4,135 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07111f">
-<meta name="description" content="Ghost Report Waste PBB Mall Puri - report waste tanpa video buang">
+<meta name="description" content="Ghost Report Waste PBB Mall Puri - struktur resmi waste-pbb, tanpa video buang">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%BB%3C/text%3E%3C/svg%3E">
 <title>Ghost Report Waste</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;width:100%;min-height:100dvh}
-  body{
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    background:
-      radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.22),transparent 60%),
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#e8f4ff;
+    background:radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.22),transparent 60%),
       radial-gradient(700px 500px at -10% 30%,rgba(37,99,235,.25),transparent 60%),
-      linear-gradient(180deg,#07111f 0%,#0a1626 55%,#07111f 100%);
-    color:#e8f4ff;min-height:100dvh;
-  }
-  .app{width:100%;min-height:100dvh;display:flex;flex-direction:column;padding:16px 16px 96px}
-  header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-  .logo{width:48px;height:48px;border-radius:16px;flex:0 0 auto;display:grid;place-items:center;
-    background:linear-gradient(145deg,#2563eb,#06b6d4);font-size:26px;
-    box-shadow:0 8px 24px rgba(6,182,212,.35)}
-  h1{font-size:21px;margin:0;line-height:1.15}
-  .sub{color:#9fc7e8;font-size:12.5px;margin-top:2px}
-  .pill{margin-left:auto;font-size:11px;font-weight:700;color:#67e8f9;
-    border:1px solid rgba(103,232,249,.45);border-radius:999px;padding:6px 10px;
-    background:rgba(8,47,73,.55);white-space:nowrap}
-  .card{background:rgba(13,27,48,.72);border:1px solid rgba(56,189,248,.28);
-    border-radius:20px;padding:16px;margin-bottom:14px;backdrop-filter:blur(6px)}
-  .label{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
-    color:#7dd3fc;margin:0 0 8px}
-  .frame{position:relative;border-radius:16px;overflow:hidden;background:#0b1a2e;
-    border:1px solid rgba(56,189,248,.35);aspect-ratio:4/3;display:grid;place-items:center}
-  .frame video,.frame img{width:100%;height:100%;object-fit:cover;display:block}
-  .frame .empty{color:#8fb8d8;text-align:center;padding:24px;font-size:14px;line-height:1.5}
-  .frame .corner{position:absolute;width:34px;height:34px;border:4px solid #22d3ee;pointer-events:none}
-  .c-tl{left:10px;top:10px;border-right:0;border-bottom:0;border-radius:12px 0 0 0}
-  .c-tr{right:10px;top:10px;border-left:0;border-bottom:0;border-radius:0 12px 0 0}
-  .c-bl{left:10px;bottom:10px;border-right:0;border-top:0;border-radius:0 0 0 12px}
-  .c-br{right:10px;bottom:10px;border-left:0;border-top:0;border-radius:0 0 12px 0}
-  .badge-foto{position:absolute;left:12px;bottom:12px;background:rgba(6,40,24,.85);
-    color:#4ade80;font-size:11px;font-weight:800;border-radius:999px;padding:5px 10px;display:none}
-  .row{display:flex;gap:10px}
-  .row>*{flex:1}
+      linear-gradient(180deg,#07111f,#0a1626 55%,#07111f);min-height:100dvh}
   button{font:inherit;cursor:pointer;border:0;transition:transform .12s ease,opacity .15s ease}
   button:active{transform:scale(.97)}
-  button:disabled{opacity:.55;cursor:default}
-  .btn{border-radius:999px;padding:14px 16px;font-weight:800;font-size:15px;
-    background:rgba(15,35,60,.9);color:#e8f4ff;border:1px solid rgba(56,189,248,.4)}
-  .btn-primary{background:linear-gradient(90deg,#2563eb,#06b6d4);color:#fff;border:0;
-    box-shadow:0 10px 26px rgba(6,182,212,.32)}
-  .btn-save{width:100%;padding:17px;font-size:16px}
-  select,input[type="text"],input[type="date"],input[type="search"],textarea{
-    width:100%;font:inherit;color:#e8f4ff;background:rgba(7,20,38,.85);
+  button:disabled{opacity:.45;cursor:default}
+  .scr{display:none;width:100%;min-height:100dvh;flex-direction:column}
+  .scr.active{display:flex}
+  .bar{display:flex;align-items:center;gap:8px;padding:14px 16px;flex-wrap:wrap}
+  .brand{font-weight:900;letter-spacing:.04em;font-size:15px;margin-right:auto}
+  .brand b{color:#22d3ee}
+  .chip{border-radius:999px;padding:9px 13px;font-weight:800;font-size:13px;
+    background:rgba(15,35,60,.92);color:#a9cde9;border:1px solid rgba(56,189,248,.35)}
+  .chip .bdg{background:#dc2626;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px;margin-left:4px}
+  .chip.cek{border-color:rgba(250,204,21,.55);color:#fde68a}
+  .chip.kamus{border-color:rgba(192,132,252,.55);color:#e9d5ff}
+  /* ---- kamera ---- */
+  .viewfinder{position:relative;flex:1;margin:0 16px;border-radius:20px;overflow:hidden;
+    background:#0b1a2e;border:1px solid rgba(56,189,248,.35);min-height:46dvh;display:grid;place-items:center}
+  .viewfinder video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .guide{position:absolute;left:12%;right:12%;top:16%;bottom:16%;border:3px solid #22d3ee;
+    border-radius:18px;pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
+  .guide span{background:rgba(7,17,31,.85);color:#a5f3fc;font-size:12.5px;font-weight:700;
+    border-radius:999px;padding:6px 12px;margin-bottom:10px;text-align:center}
+  .cam-msg{color:#8fb8d8;text-align:center;padding:24px;line-height:1.6;z-index:1}
+  .cam-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:18px 20px calc(18px + env(safe-area-inset-bottom))}
+  .side-btn{border-radius:999px;padding:13px 16px;font-weight:800;font-size:13.5px;text-align:center;
+    background:rgba(15,35,60,.92);color:#a9cde9;border:1px solid rgba(56,189,248,.35);min-width:104px}
+  .side-btn.ghost{color:#67e8f9}
+  .shutter{width:78px;height:78px;border-radius:50%;flex:0 0 auto;
+    background:linear-gradient(145deg,#2563eb,#06b6d4);border:5px solid rgba(165,243,252,.85);
+    box-shadow:0 10px 30px rgba(6,182,212,.45)}
+  /* ---- form ---- */
+  .form-body{flex:1;overflow-y:auto;padding:0 16px 16px}
+  .preview{width:100%;max-height:34dvh;object-fit:cover;border-radius:18px;
+    border:1px solid rgba(56,189,248,.35);display:block}
+  .lbl{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    color:#7dd3fc;margin:18px 0 8px}
+  .lbl small{color:#facc15;text-transform:none;letter-spacing:0}
+  .jenis,.grup,.reasons{display:grid;gap:8px}
+  .jenis{grid-template-columns:repeat(3,1fr)}
+  .grup{grid-template-columns:repeat(2,1fr);margin-top:10px}
+  .reasons{grid-template-columns:repeat(2,1fr)}
+  .jenis button,.grup button,.reasons button{border-radius:16px;padding:13px 8px;font-weight:900;
+    font-size:13.5px;background:rgba(15,35,60,.92);color:#a9cde9;border:1px solid rgba(56,189,248,.3);
+    text-align:center;line-height:1.3}
+  .jenis button small,.grup button small,.reasons button small{display:block;font-weight:600;
+    font-size:11px;color:#8fb8d8;margin-top:3px}
+  .jenis button.sel{background:linear-gradient(90deg,#2563eb,#06b6d4);color:#fff;border:0}
+  .jenis button.sel small{color:#cffafe}
+  .grup button.sel{border-color:#22d3ee;color:#fff;background:rgba(8,74,110,.95)}
+  .grup button.off{opacity:.45}
+  .reasons button.sel{background:linear-gradient(90deg,#b45309,#f59e0b);color:#fff;border:0}
+  .reasons button.sel small{color:#fef3c7}
+  input[type="text"],input[type="search"],input[type="date"],input[type="number"],textarea{
+    width:100%;font:inherit;color:#e8f4ff;background:rgba(7,20,38,.88);
     border:1px solid rgba(56,189,248,.35);border-radius:14px;padding:13px 14px;outline:none}
-  select:focus,input:focus,textarea:focus{border-color:#22d3ee}
-  textarea{resize:vertical;min-height:64px}
-  .seg{display:flex;gap:8px}
-  .seg button{flex:1;padding:12px 6px;border-radius:999px;font-weight:800;font-size:13.5px;
-    background:rgba(15,35,60,.9);color:#a9cde9;border:1px solid rgba(56,189,248,.3)}
-  .seg button.on-fresh{background:linear-gradient(90deg,#15803d,#22c55e);color:#fff;border:0}
-  .seg button.on-waste{background:linear-gradient(90deg,#b45309,#f59e0b);color:#fff;border:0}
-  .seg button.on-display{background:linear-gradient(90deg,#6d28d9,#a855f7);color:#fff;border:0}
-  .seg button.on-unit{background:linear-gradient(90deg,#2563eb,#06b6d4);color:#fff;border:0}
-  .qty{display:flex;align-items:center;gap:10px}
-  .qty button{width:52px;height:52px;border-radius:50%;font-size:24px;font-weight:800;flex:0 0 auto;
-    background:rgba(15,35,60,.95);color:#7dd3fc;border:1px solid rgba(56,189,248,.45)}
-  .qty input{text-align:center;font-size:20px;font-weight:800;padding:12px 6px}
-  .hint{color:#8fb8d8;font-size:12px;line-height:1.5;margin-top:8px}
-  .hidden{display:none!important}
-  nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:10px;
-    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
-    background:rgba(7,17,31,.92);border-top:1px solid rgba(56,189,248,.25);backdrop-filter:blur(10px)}
-  nav button{flex:1;padding:15px;border-radius:999px;font-weight:800;font-size:15px;
-    background:rgba(15,35,60,.9);color:#a9cde9;border:1px solid rgba(56,189,248,.3)}
-  nav button.on{background:linear-gradient(90deg,#2563eb,#06b6d4);color:#fff;border:0}
-  .filters{display:flex;gap:8px;margin-bottom:10px}
-  .filters input[type="date"]{flex:1.1}
-  .filters input[type="search"]{flex:1.6}
-  .filters button{flex:.7;border-radius:14px;font-weight:800;
-    background:rgba(15,35,60,.95);color:#7dd3fc;border:1px solid rgba(56,189,248,.4)}
-  .summary{display:flex;gap:10px;text-align:center}
-  .summary div{flex:1;background:rgba(7,20,38,.7);border:1px solid rgba(56,189,248,.22);
-    border-radius:16px;padding:12px 4px}
-  .summary b{display:block;font-size:19px}
-  .summary span{font-size:11px;color:#8fb8d8}
-  .day{font-weight:900;color:#fbbf24;margin:18px 2px 10px;font-size:15px}
+  input:focus,textarea:focus{border-color:#22d3ee}
+  input.ok{border-color:#22c55e}
+  .chosen{color:#4ade80;font-weight:800;font-size:13.5px;margin-top:8px;min-height:18px}
+  .tujuan{font-size:13px;font-weight:700;margin-top:4px;color:#fde68a}
+  .item-list{display:grid;gap:8px;margin-top:10px;max-height:46dvh;overflow-y:auto}
+  .item-list button{text-align:left;border-radius:14px;padding:12px 14px;font-weight:800;font-size:14.5px;
+    background:rgba(13,27,48,.85);color:#e8f4ff;border:1px solid rgba(56,189,248,.25);line-height:1.35}
+  .item-list button small{display:block;color:#9fc7e8;font-weight:600;font-size:12px;margin-top:2px}
+  .item-list .fq{color:#facc15;font-size:12px}
+  .tj{font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 8px;margin-right:4px}
+  .tj-waste{background:#451a03;color:#fbbf24}.tj-trimmingan{background:#14532d;color:#4ade80}
+  .tj-ke_pho{background:#172554;color:#93c5fd}.tj-jual_besok{background:#3b0764;color:#d8b4fe}
+  .tj-belum{background:#334155;color:#cbd5e1}
+  .note{color:#8fb8d8;font-size:12.5px;line-height:1.55;margin-top:8px}
+  .pack-box{margin-top:14px;border:1px solid rgba(250,204,21,.45);border-radius:16px;padding:14px;
+    background:rgba(69,26,3,.35)}
+  .pack-title{font-weight:900;color:#fde68a;margin-bottom:10px;font-size:14px}
+  .pack-row{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13.5px}
+  .pack-row span:first-child{flex:1}
+  .pack-row input{width:110px;text-align:center}
+  .qty-row{display:flex;align-items:center;gap:12px}
+  .qty-row input{flex:1;text-align:center;font-size:22px;font-weight:900;padding:14px 8px}
+  .uom{font-weight:900;color:#67e8f9;min-width:52px;font-size:16px}
+  .form-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:rgba(7,17,31,.92);border-top:1px solid rgba(56,189,248,.25)}
+  .btn-save{width:100%;padding:17px;border-radius:999px;font-weight:900;font-size:16px;color:#fff;
+    background:linear-gradient(90deg,#2563eb,#06b6d4);box-shadow:0 10px 26px rgba(6,182,212,.32)}
+  .btn-save:disabled{background:#1e3a5f;box-shadow:none}
+  /* ---- riwayat / cek / kamus ---- */
+  .hist-filter{display:flex;gap:8px;padding:0 16px 10px}
+  .hist-filter input[type="date"]{flex:1.1}.hist-filter input[type="search"]{flex:1.6}
+  .sum{padding:0 16px 6px;color:#9fc7e8;font-size:13px;line-height:1.6}
+  .list-body{flex:1;overflow-y:auto;padding:6px 16px 16px}
+  .day{font-weight:900;color:#fbbf24;margin:16px 2px 10px;font-size:15px}
   .rec{display:flex;gap:12px;width:100%;text-align:left;align-items:flex-start;
-    background:rgba(13,27,48,.78);border:1px solid rgba(56,189,248,.25);
+    background:rgba(13,27,48,.82);border:1px solid rgba(56,189,248,.25);
     border-radius:18px;padding:12px;margin-bottom:10px;color:#e8f4ff}
   .rec img,.rec .nophoto{width:74px;height:74px;border-radius:14px;object-fit:cover;flex:0 0 auto;
     background:#0b1a2e;display:grid;place-items:center;color:#5b82a3;font-size:11px;text-align:center;padding:6px}
   .rec .main{flex:1;min-width:0}
-  .rec .name{font-weight:900;font-size:15.5px;line-height:1.3}
-  .rec .meta{color:#9fc7e8;font-size:12.5px;margin-top:3px;line-height:1.45;word-break:break-word}
-  .chip{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.04em;
-    border-radius:999px;padding:3px 8px;margin-right:6px;vertical-align:2px}
-  .chip-fresh{background:#14532d;color:#4ade80}
-  .chip-waste{background:#451a03;color:#fbbf24}
-  .chip-display{background:#3b0764;color:#d8b4fe}
+  .rec .name{font-weight:900;font-size:15px;line-height:1.35}
+  .rec .meta{color:#9fc7e8;font-size:12.5px;margin-top:3px;line-height:1.5;word-break:break-word}
+  .tag{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:3px 8px;
+    margin-right:6px;vertical-align:2px}
+  .tag-waste{background:#451a03;color:#fbbf24}.tag-sisa{background:#3b0764;color:#d8b4fe}
+  .tag-fresh{background:#14532d;color:#4ade80}.tag-menu{background:#172554;color:#93c5fd}
   .status{font-size:12.5px;font-weight:800;margin-top:4px}
-  .st-wait{color:#facc15}
-  .st-done{color:#4ade80}
+  .st-wait{color:#facc15}.st-done{color:#4ade80}
+  .rec .pick{width:26px;height:26px;flex:0 0 auto;accent-color:#06b6d4;margin-top:4px}
   .empty-list{text-align:center;color:#8fb8d8;padding:36px 16px;line-height:1.6}
+  .list-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:rgba(7,17,31,.92);border-top:1px solid rgba(56,189,248,.25);
+    color:#8fb8d8;font-size:12.5px;line-height:1.55}
+  .sel-bar{display:flex;align-items:center;gap:12px;padding:10px 16px;
+    background:rgba(8,47,73,.95);border-top:1px solid rgba(56,189,248,.35)}
+  .sel-bar span{flex:1;font-weight:800;font-size:13.5px}
+  .sel-bar button{border-radius:999px;padding:12px 20px;font-weight:900;color:#fff;
+    background:linear-gradient(90deg,#2563eb,#06b6d4)}
+  .cek-act{display:flex;gap:8px;margin-top:10px}
+  .cek-act button{flex:1;border-radius:999px;padding:12px;font-weight:900;font-size:13.5px}
+  .btn-ok{background:linear-gradient(90deg,#15803d,#22c55e);color:#fff}
+  .btn-del{background:rgba(69,10,10,.85);color:#fecaca;border:1px solid rgba(239,68,68,.45)}
+  .kamus-form{padding:0 16px 8px;display:grid;gap:10px}
+  .hidden{display:none!important}
   .modal-wrap{position:fixed;inset:0;z-index:50;background:rgba(2,8,18,.72);
     display:none;place-items:center;padding:20px}
   .modal-wrap.show{display:grid}
@@ -112,8 +140,12 @@
     border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
   .modal h2{margin:0 0 10px;font-size:18px}
   .modal p{color:#b7d6f2;line-height:1.55;margin:0 0 16px;font-size:14.5px;white-space:pre-line}
-  .modal img{width:100%;border-radius:14px;margin-bottom:12px;max-height:46dvh;object-fit:cover}
-  .toast{position:fixed;left:16px;right:16px;bottom:96px;z-index:60;text-align:center;
+  .modal img{width:100%;border-radius:14px;margin-bottom:12px;max-height:42dvh;object-fit:cover}
+  .row{display:flex;gap:10px}.row>*{flex:1}
+  .btn{border-radius:999px;padding:14px 16px;font-weight:800;font-size:15px;
+    background:rgba(15,35,60,.92);color:#e8f4ff;border:1px solid rgba(56,189,248,.4)}
+  .btn-primary{background:linear-gradient(90deg,#2563eb,#06b6d4);color:#fff;border:0}
+  .toast{position:fixed;left:16px;right:16px;bottom:104px;z-index:60;text-align:center;
     background:#0d2b1d;border:1px solid #22c55e;color:#bbf7d0;font-weight:700;
     border-radius:14px;padding:13px 16px;display:none}
   .toast.err{background:#3a0d12;border-color:#ef4444;color:#fecaca}
@@ -124,115 +156,127 @@
 </style>
 </head>
 <body>
-<div class="app">
-  <header>
-    <div class="logo" aria-hidden="true">👻</div>
-    <div>
-      <h1>Ghost Report Waste</h1>
-      <div class="sub">PBB Mall Puri · tanpa video buang</div>
-    </div>
-    <div class="pill" id="countPill">0 catatan</div>
+
+<!-- LAYAR 1: KAMERA -->
+<section id="scr-cam" class="scr active">
+  <header class="bar">
+    <span class="brand">👻 WASTE · <b>PBB MALLPURI</b></span>
+    <button id="btn-kamus" class="chip kamus" type="button">Kamus <span class="bdg" id="kbadge">0</span></button>
+    <button id="btn-cek" class="chip cek" type="button">Cek <span class="bdg" id="cbadge">0</span></button>
+    <button id="btn-list" class="chip" type="button">Riwayat <span class="bdg" id="badge">0</span></button>
   </header>
+  <div class="viewfinder">
+    <video id="video" playsinline muted autoplay class="hidden"></video>
+    <div id="cam-msg" class="cam-msg">Menyalakan kamera…</div>
+    <div class="guide"><span>Timbangan + barang harus masuk kotak</span></div>
+  </div>
+  <footer class="cam-foot">
+    <label class="side-btn" title="Pakai kamera bawaan HP">
+      <input id="file-input" type="file" accept="image/*" capture="environment" hidden>
+      Kamera HP
+    </label>
+    <button id="btn-shoot" class="shutter" type="button" aria-label="Jepret"></button>
+    <span class="side-btn ghost" id="open-time">tanpa video</span>
+  </footer>
+</section>
 
-  <!-- ============ LAYAR KAMERA ============ -->
-  <main id="screenKamera">
-    <section class="card">
-      <p class="label">Foto Waste</p>
-      <div class="frame" id="frame">
-        <div class="empty" id="frameEmpty">📷<br>Ambil foto barang waste.<br>Timbangan + barang masuk kotak.</div>
-        <video id="video" class="hidden" autoplay playsinline muted></video>
-        <img id="preview" class="hidden" alt="Foto waste">
-        <span class="corner c-tl"></span><span class="corner c-tr"></span>
-        <span class="corner c-bl"></span><span class="corner c-br"></span>
-        <span class="badge-foto" id="badgeFoto">FOTO SIAP ✓</span>
-      </div>
-      <div class="row" style="margin-top:12px">
-        <button class="btn btn-primary" id="btnCamera" type="button">Nyalakan Kamera</button>
-        <button class="btn" id="btnGallery" type="button">Galeri</button>
-      </div>
-      <input type="file" id="fileCamera" accept="image/*" capture="environment" class="hidden">
-      <input type="file" id="fileGallery" accept="image/*" class="hidden">
-      <div class="hint">Kalau kamera browser tidak bisa dibuka, tombolnya berubah jadi Buka Kamera HP. Foto wajib sebelum simpan, dan dikompres otomatis supaya penyimpanan tidak cepat penuh.</div>
-    </section>
+<!-- LAYAR 2: CATAT WASTE -->
+<section id="scr-form" class="scr">
+  <header class="bar">
+    <button id="btn-back" class="chip" type="button">← Ulang foto</button>
+    <span class="brand">Catat waste</span>
+  </header>
+  <div class="form-body">
+    <img id="preview" class="preview" alt="Foto waste">
+    <label class="lbl">Jenis</label>
+    <div id="jenis" class="jenis"></div>
+    <div id="grup" class="grup hidden"></div>
+    <label class="lbl" id="item-lbl">Nama barang <small>wajib · ketuk dari daftar</small></label>
+    <input id="item-search" type="search" placeholder="mis. kulit bombay, cabe rawit busuk…" autocomplete="off">
+    <div id="item-chosen" class="chosen"></div>
+    <div id="tujuan-note" class="tujuan"></div>
+    <div id="item-list" class="item-list"></div>
+    <div id="waste-only">
+      <label class="lbl">Alasan</label>
+      <div id="reasons" class="reasons"></div>
+    </div>
+    <div id="pack-box" class="pack-box hidden">
+      <div class="pack-title">Isi pack kurang · tercatat sebagai kesalahan CK</div>
+      <div class="pack-row"><span>Isi standar 1 pack</span><input id="pack-exp" type="number" inputmode="decimal"><span id="pack-u1"></span></div>
+      <div class="pack-row"><span>Isi sebenarnya</span><input id="pack-act" type="number" inputmode="decimal" placeholder="0"><span id="pack-u2"></span></div>
+      <div id="pack-note" class="note"></div>
+    </div>
+    <label class="lbl" id="qty-lbl">Jumlah <small>wajib</small></label>
+    <div class="qty-row">
+      <input id="qty" type="text" inputmode="decimal" placeholder="0">
+      <span id="uom" class="uom">–</span>
+    </div>
+    <div id="qty-note" class="note"></div>
+    <div id="same-day" class="note"></div>
+    <label class="lbl">Catatan</label>
+    <input id="catatan" type="text" placeholder="Catatan (boleh kosong)">
+  </div>
+  <footer class="form-foot">
+    <button id="btn-save" class="btn-save" type="button" disabled>SIMPAN</button>
+  </footer>
+</section>
 
-    <section class="card">
-      <p class="label">Barang / Kode</p>
-      <select id="selBarang"></select>
-      <div id="manualBox" class="hidden" style="margin-top:10px">
-        <div class="row">
-          <input type="text" id="manualNama" placeholder="Nama barang baru">
-          <input type="text" id="manualKode" placeholder="Kode (boleh kosong)">
-        </div>
-        <div class="hint">Barang manual tersimpan di browser ini untuk dipakai lagi.</div>
-      </div>
+<!-- LAYAR 3: RIWAYAT WASTE -->
+<section id="scr-list" class="scr">
+  <header class="bar">
+    <button id="btn-list-back" class="chip" type="button">← Kamera</button>
+    <span class="brand">Riwayat waste</span>
+    <button id="hist-pilih" class="chip" type="button">Pilih</button>
+  </header>
+  <div class="hist-filter">
+    <input id="hist-date" type="date" aria-label="Tanggal">
+    <input id="hist-q" type="search" placeholder="Cari barang / kode / alasan" autocomplete="off">
+    <button id="hist-clear" class="chip" type="button">Semua</button>
+  </div>
+  <div id="hist-sum" class="sum"></div>
+  <div id="list-body" class="list-body"></div>
+  <div id="sel-bar" class="sel-bar hidden">
+    <span id="sel-n">Pilih foto</span>
+    <button id="sel-dl" type="button" disabled>Unduh</button>
+  </div>
+  <footer class="list-foot">
+    <button id="btn-export" class="btn-save" type="button" style="margin-bottom:10px">Ekspor CSV / Share ke Sheet</button>
+    <span id="sync-state">Terhubung (PBB MALLPURI) · tanpa video buang. Catatan tersimpan lokal di HP ini, foto terhapus setelah 30 hari. Mau simpan foto? Tekan Pilih, lalu Unduh.</span>
+  </footer>
+</section>
 
-      <p class="label" style="margin-top:18px">Jumlah</p>
-      <div class="qty">
-        <button type="button" id="qtyMinus" aria-label="Kurangi">−</button>
-        <input type="text" id="qty" inputmode="decimal" value="1">
-        <button type="button" id="qtyPlus" aria-label="Tambah">+</button>
-      </div>
-      <div class="seg" style="margin-top:10px" id="segUnit">
-        <button type="button" data-unit="pcs" class="on-unit">pcs</button>
-        <button type="button" data-unit="g">gram (g)</button>
-      </div>
+<!-- LAYAR 4: CEK WASTE -->
+<section id="scr-cek" class="scr">
+  <header class="bar">
+    <button id="btn-cek-back" class="chip" type="button">← Kamera</button>
+    <span class="brand">Cek waste</span>
+    <button id="btn-cek-reload" class="chip" type="button">Muat ulang</button>
+  </header>
+  <div id="cek-sum" class="sum"></div>
+  <div id="cek-body" class="list-body"></div>
+  <footer class="form-foot">
+    <button id="btn-cek-all" class="btn-save" type="button" disabled>SETUJUI SEMUA</button>
+  </footer>
+</section>
 
-      <p class="label" style="margin-top:18px">Kategori</p>
-      <div class="seg" id="segKategori">
-        <button type="button" data-kat="Fresh" class="on-fresh">Fresh</button>
-        <button type="button" data-kat="Waste">Waste</button>
-        <button type="button" data-kat="Sisa Display">Sisa Display</button>
-      </div>
-
-      <p class="label" style="margin-top:18px">Alasan</p>
-      <select id="selAlasan">
-        <option>Fresh terimingan</option>
-        <option>Sortiran</option>
-        <option>Expired</option>
-        <option>Sisa prepare</option>
-        <option>Basi</option>
-        <option>Gosong</option>
-        <option>Jatuh</option>
-        <option>Test food</option>
-        <option>Isi pack kurang</option>
-        <option>Komplain/kontaminasi</option>
-        <option>Lainnya</option>
-      </select>
-
-      <p class="label" style="margin-top:18px">Catatan</p>
-      <textarea id="catatan" placeholder="Catatan (boleh kosong)"></textarea>
-    </section>
-
-    <button class="btn btn-primary btn-save" id="btnSave" type="button">Simpan Waste</button>
-    <div class="hint" style="text-align:center">Catatan tersimpan lokal di browser HP ini. Foto otomatis terhapus setelah 30 hari.</div>
-  </main>
-
-  <!-- ============ LAYAR RIWAYAT ============ -->
-  <main id="screenRiwayat" class="hidden">
-    <section class="card">
-      <div class="filters">
-        <input type="date" id="filterTanggal" aria-label="Filter tanggal">
-        <input type="search" id="filterCari" placeholder="Cari barang / kode">
-        <button type="button" id="btnSemua">Semua</button>
-      </div>
-      <div class="hint" id="infoRiwayat"></div>
-      <p class="label" style="margin-top:16px">Ringkasan Hari Ini</p>
-      <div class="summary">
-        <div><b id="sumCatatan">0</b><span>catatan</span></div>
-        <div><b id="sumPcs">0</b><span>pcs</span></div>
-        <div><b id="sumGram">0</b><span>gram</span></div>
-      </div>
-    </section>
-    <div id="listRiwayat"></div>
-    <button class="btn btn-primary btn-save" id="btnExport" type="button">Ekspor CSV / Share ke Sheet</button>
-    <div class="hint" style="text-align:center">Mengekspor catatan yang sedang tampil (sesuai filter). Sesudah ekspor statusnya jadi masuk form.</div>
-  </main>
-</div>
-
-<nav>
-  <button type="button" id="navKamera" class="on">📷 Kamera</button>
-  <button type="button" id="navRiwayat">Riwayat Waste</button>
-</nav>
+<!-- LAYAR 5: USULAN KAMUS (owner) -->
+<section id="scr-kamus" class="scr">
+  <header class="bar">
+    <button id="btn-kamus-back" class="chip" type="button">← Kamera</button>
+    <span class="brand">Usulan kamus (owner)</span>
+  </header>
+  <div id="kamus-sum" class="sum"></div>
+  <div class="kamus-form">
+    <input id="kamus-nama" type="text" placeholder="Nama barang usulan">
+    <div class="row">
+      <input id="kamus-kode" type="text" placeholder="Kode (boleh kosong)">
+      <input id="kamus-catatan" type="text" placeholder="Catatan / sinonim">
+    </div>
+    <button id="kamus-add" class="btn btn-primary" type="button">Usulkan Barang</button>
+  </div>
+  <div id="kamus-body" class="list-body"></div>
+  <footer class="list-foot">Barang masuk daftar hanya bila kamu setujui. Diusulkan karena barang tidak ketemu di daftar resmi.</footer>
+</section>
 
 <div class="modal-wrap" id="modalWrap" role="dialog" aria-modal="true">
   <div class="modal">
@@ -245,473 +289,609 @@
     </div>
   </div>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
-var LS_RECORDS = "ghostWaste.records.v1";
-var LS_ITEMS = "ghostWaste.items.v1";
-var FOTO_MAX_HARI = 30;
-var DEFAULT_ITEMS = [
-  { nama: "BO QUAN SA", kode: "PBB-GRG-023" },
-  { nama: "GA LUI", kode: "PBB-GRG-025" },
-  { nama: "NEM NUONG", kode: "PBB-GRG-020" }
+/* Daftar barang resmi PBB Mall Puri (items_PBB.MALLPURI + menu_PBB.MALLPURI
+   dari waste-pbb.pages.dev, publik): waste 187 SKU, sisa display 39,
+   fresh terimingan 5, menu jadi 211. Kolom: kode,nama,uom,kategori,grup,desc,pack,extra */
+var CATALOG = {"waste":[["WP-SEA029","COM CHIEN","PCS","WASTE","LAIN","COM CHIEN / SEASONING 29 / NASI GORENG/ ALL BRAND / CK",1.0,"DRY GOOD FOOD"],["WP-SEA028","HERB PHO","PCS","WASTE","LAIN","HERB PHO / SEASONING 28 ALL BRAND / OUTLET",1.0,"DRY GOOD FOOD"],["WP-SEA046","PHO BO OUTLET PHO BA BA - MDM","PCS","WASTE","LAIN","PHO BO OUTLET PHO BA BA - MDM / SEASONNING 46",1.0,"DRY GOOD FOOD"],["WP-SEAP056","SEASONING PHO BO ALAMINIT SEASONING 56","PCS","WASTE","LAIN","SEASONING PHO BO ALAMINIT SEASONING 56 / 41 GR / DELIGHT / CAF / NGON",1.0,"DRY GOOD FOOD"],["WP-SEA080","PAHA AYAM UTUH FRESH","PCS","WASTE","PROTEIN","PAHA AYAM UTUH FRESH / DUI GA FRESH / SEASONING 112 GR & DRY HERB 20 GR / DONG KHOI, DELIGHT, CAFE",1.0,""],["WP-DGW0007","BANH TRANG BAMBOO THREE","PCS","WASTE","LAIN","BANH TRANG BAMBOO THREE / 340 GR / PACK / 30 PACK / CRT / ALL BRAND",30.0,""],["WP-DGW0322","RICE PAPER KOTAK 500 GRM - 50 LBR","PCS","WASTE","LAIN","RICE PAPER KOTAK 500 GRM - 50 LBR/ 20 PACK/ CRT",50.0,"DRY GOOD FOOD"],["WP-DGW0367","SAFOCO RICE PAPER SIZE 22 CM 300 GR","PCS","WASTE","LAIN","SAFOCO RICE PAPER SIZE 22 CM 300 GR / BANH TRANG SAFOCO 22 CM",30.0,""],["WP-DGW0229","BANH TRANG RICE PAPER ROUND","PCS","WASTE","LAIN","BANH TRANG RICE PAPER ROUND / 300 GR / PACK / 30 PACK / CRT",30.0,"DRY GOOD FOOD"],["WP-DGW0021","BANH HOI BAMBOO TREE","PCS","WASTE","LAIN","BANH HOI BAMBOO TREE / FINE RICE VERMICELLI 340 GR / 40 PACK / CTN / WHITE / CK + CHAO + ALL BRAND - STANDBY",40.0,""],["WP-DGW0029","BLACK BEAN SAUCE","GRAM","WASTE","LAIN","BLACK BEAN SAUCE / CHOLIMEX TUONG DEN / 2.1 KG / BTL / 6 BTL / CTN / CK / ALL BRAND",2100.0,""],["WP-DGW0049","KECAP ASIN","GRAM","WASTE","LAIN","KECAP ASIN / HAC XI DAU / 133ML / BTL / 48 BTL / CTN / ALL BRAND",133.0,"DRY GOOD FOOD"],["WP-DGW0057","KECAP MANIS","GRAM","WASTE","LAIN","KECAP MANIS / HAC XI DAU / 135 ML / PACK / ALL BRAND",135.0,"DRY GOOD FOOD"],["WP-DGW0060","LIME POWDER","GRAM","WASTE","LAIN","LIME POWDER / BOT CHANH KNOR 400 GR / PACK / 12 PACK / CTN / ALL BRAND",400.0,"DRY GOOD FOOD"],["WP-DGW0062","LUWAK WHITE KOFFIE","PCS","WASTE","LAIN","LUWAK WHITE KOFFIE / CAFE SUA HOA TAN / 20 X 20 GRAM / ALL BRAND",12.0,"DRY GOOD FOOD"],["WP-DGW0063","LYCHEE CAN","GRAM","WASTE","LAIN","LYCHEE CAN / VAI NGAM / 567 GR / CAN / ALL BRAND",567.0,"DRY GOOD FOOD"],["WP-DGW0072","MILK CREAM CARNATION","GRAM","WASTE","LAIN","MILK CREAM CARNATION / SUA DAC / 375GR / CAN / 48 CAN / CTN / ALL BRAND",375.0,""],["WP-DGW0085","GARAM DOLPIN","GRAM","WASTE","LAIN","GARAM DOLPIN / SALT / MUOI IOT / 1000 GR / PACK / 12 PACK / CTN / CK / ALL BRAND",1000.0,"DRY GOOD FOOD"],["WP-DGW0090","GULA","GRAM","WASTE","LAIN","GULA / SUGAR / DUONG CAT TRANG / 1KG / PACK / 24 PACK / CTN / CK / SUMENEP / ALL BRAND",1000.0,"DRY GOOD FOOD"],["WP-DGW0098","DG WH - TOTOLE","GRAM","WASTE","LAIN","DG WH - TOTOLE / KALDU JAMUR / 400 GR / PACK / 40 PACK / CTN / HAT NEM CHAY / CK + SUMENEP + ALL BRAND",400.0,""],["WP-DGW0109","VINA PHO","GRAM","WASTE","LAIN","VINA PHO / BANH PHO 4MM / 400 GR / PACK / 30 PACK / CTN / ALL BRAND STANDBY",400.0,"DRY GOOD FOOD"],["WP-DGW0199","WHITE SUGAR STICK","PCS","WASTE","LAIN","WHITE SUGAR STICK / DUONG CAT TRANG GOI / 250 PCS / PACK / PBB / CAF / SAIGON NGON/MDM",250.0,"DRY GOOD FOOD"],["WP-DGW0118","CHOLIMEX TUONG DEN","GRAM","WASTE","LAIN","CHOLIMEX TUONG DEN / 520 GR / BTL / ALL BRAND",520.0,"DRY GOOD FOOD"],["WP-DGW0119","CHOLIMEX TUONG OT","GRAM","WASTE","LAIN","CHOLIMEX TUONG OT / 830 GR / BTL / ALL BRAND",830.0,"DRY GOOD FOOD"],["WP-DGW0120","AKU SAMBAL","PCS","WASTE","LAIN","AKU SAMBAL / TUONG OT DONG GOI / 9G / SACHET / ALL BRAND",1.0,""],["WP-DGW0129","JASMINE TEA","PCS","WASTE","LAIN","JASMINE TEA / TRA JASMINE / TONG TJI 25PCS / PACK / 40 PCK CTN / ALL BRAND",25.0,"DRY GOOD FOOD"],["WP-DGW0144","MINYAK GORENG FILMA","GRAM","WASTE","LAIN","MINYAK GORENG FILMA / DAU CHIEN 18L / 18 LTR BIB- PACKAGING BOX / ALL BRAND",18000.0,"DRY GOOD FOOD"],["WP-DGW0145","MINYAK GORENG FILMA 18 LTR","GRAM","WASTE","LAIN","MINYAK GORENG FILMA 18 LTR / DAU CHIEN 18 LIT CAN / ALL BRAND",18000.0,"DRY GOOD FOOD"],["WP-DGW0154","DG WH - TEPUNG ROTI WHITE MAMASUKA","GRAM","WASTE","LAIN","DG WH - TEPUNG ROTI WHITE MAMASUKA",1000.0,""],["WP-DGW0185","PEACH HALVES IN SYRUP","GRAM","WASTE","LAIN","PEACH HALVES IN SYRUP / 480 GR / CAN",480.0,""],["WP-DGW0230","FILMA APRGARIN 200 GR","GRAM","WASTE","LAIN","FILMA APRGARIN 200 GR / PACK",200.0,"DRY GOOD FOOD"],["WP-DGW0262","LIPTON TEA NON ENVELPOE 100 BAGS x 2 GR","GRAM","WASTE","LAIN","LIPTON TEA NON ENVELPOE 100 BAGS x 2 GR / BOX",100.0,"DRY GOOD FOOD"],["WP-DGW0292","LIPTON ICE TEA LYCHEE POWDER 12X510GR","GRAM","WASTE","LAIN","LIPTON ICE TEA LYCHEE POWDER 12X510GR / PACK",5000.0,"DRY GOOD FOOD"],["WP-DGW0297","MIE URAI PIPIH BURUNG DARA","PCS","WASTE","LAIN","MIE URAI PIPIH BURUNG DARA / 1 CRT / 24 PACK / 140 GR",1.0,""],["WP-DGW0346","TEPUNG TEMPURAKO","GRAM","WASTE","LAIN","TEPUNG TEMPURAKO / BOT CHIEN GION / 1 KG / CK",1000.0,"DRY GOOD FOOD"],["WP-DGW0347","TOTOLE","GRAM","WASTE","LAIN","TOTOLE / KALDU JAMUR / 200 GR / PACK / HAT NEM CHAY / CK + SUMENEP + ALL BRAND",200.0,""],["WP-DGW0402","SUSU KENTAL MANIS FRISIAN FLAG 1 RENCENG","PCS","WASTE","LAIN","SUSU KENTAL MANIS FRISIAN FLAG 1 RENCENG / SUA DAC FRISIAN FLAG / 6 SACHET / PACK",6.0,"DRY GOOD FOOD"],["WP-SFD0001","AQUA MINERAL 330 ML","PCS","WASTE","LAIN","AQUA MINERAL 330 ML / 24 BTL / CTN / NUOC SUOI / MDM / PBB",1.0,"DRY GOOD FOOD"],["WP-SFD0003","COCA COLA","PCS","WASTE","LAIN","COCA COLA / 250 ML / CAN / NUOC NGOT COCA COLA / ALL BRAND",1.0,""],["WP-SFD0011","COCA COLA ZERO SUGAR","PCS","WASTE","LAIN","COCA COLA ZERO SUGAR / 250 ML / 24 CAN / CRT",1.0,""],["WP-SFD0014","COCA COLA","PCS","WASTE","LAIN","COCA COLA / 330 ML / CAN / 24 CAN / CRT / NUOC NGOT COCA COLA / ALL BRAND",1.0,"DRY GOOD FOOD"],["WP-SFD0013","COCA COLA ZERO SUGAR","PCS","WASTE","LAIN","COCA COLA ZERO SUGAR / 330 ML / CAN / 24 CAN / CRT",1.0,""],["CK-DGP0001","BAWANG MERAH GORENG","GRAM","WASTE","LAIN","BAWANG MERAH GORENG / HANH PHI / FRIED SHALLOT / 500 GR / BOX / ALL BRAND",500.0,"DRY GOOD FOOD"],["CK-DGP0002","BAWANG PUTIH GORENG","GRAM","WASTE","LAIN","BAWANG PUTIH GORENG / TOI PHI / FRIED GARLIC / 100 GR / PACK / ALL BRAND",100.0,"DRY GOOD FOOD"],["CK-DGP0003","KACANG PANGGANG","GRAM","WASTE","LAIN","KACANG PANGGANG / DAU PHONG / ROASTED PEANUT / 250 GR / BOX / ALL BRAND",250.0,"DRY GOOD FOOD"],["CK-DGP0004","LADA HITAM BUBUK","GRAM","WASTE","LAIN","LADA HITAM BUBUK / TIEU XAY / CRUSH BLACK PEPPER / 100 GR / PACK / ALL BRAND",100.0,"DRY GOOD FOOD"],["CK-DGP0020","WIJEN SANGRAI","GRAM","WASTE","LAIN","WIJEN SANGRAI / ME RANG / ROASTED SESAME / 50 GR / PACK / ALL BRAND",50.0,"DRY GOOD FOOD"],["CK-DGP0029","VIETNAMESE KOPI","PCS","WASTE","LAIN","VIETNAMESE KOPI / CA PHE VIET NAM / VEITNAMESE COFFEE / 16 GR / PORTION / 10 PORTION / PACK / ALL BRAND",1.0,"DRY GOOD FOOD"],["CK-DGP0038","VIETNAM COFFEE","GRAM","WASTE","LAIN","VIETNAM COFFEE / 160 GR / PACK / ALL BRAND",160.0,"DRY GOOD FOOD"],["CK-DGP0039","NASI GORENG","PCS","WASTE","LAIN","NASI GORENG / COM CHIEN / 300 GR / PORTION / 10 PORTION / PACK / ALL BRAND",1.0,"DRY GOOD FOOD"],["CK-DGP0043","TEPUNG CHUOI CHIEN","PCS","WASTE","LAIN","TEPUNG CHUOI CHIEN / PISANG GORENG CK / 50 gr / PACK / ALL BRAND",1.0,"DRY GOOD FOOD"],["CK-DGP0059","BERAS TOPI KOKI","GRAM","WASTE","LAIN","BERAS TOPI KOKI / RICE / GAO THOM / 1KG/ PACK / MM / CAFE / SAIGON NGON / PBB / SD",2000.0,"DRY GOOD FOOD"],["CK-DGP0069","TOTOLE","GRAM","WASTE","LAIN","TOTOLE / KALDU JAMUR / 200 GR / PACK / HAT NEM CHAY / CK + SUMENEP + ALL BRAND",200.0,"DRY GOOD FOOD"],["GA-DVH0001","DAUN RAU QUE","GRAM","WASTE","SAYUR","DAUN RAU QUE / RAU QUE / 400 GR / PACK / ALL BRAND",400.0,"VEGE"],["GA-DVH0002","DAUN NGO GAI","GRAM","WASTE","SAYUR","DAUN NGO GAI / NGO GAI / 200 GR / PACK / ALL BRAND",200.0,"VEGE"],["GA-DVH0003","DAUN RAU RAM","GRAM","WASTE","SAYUR","DAUN RAU RAM / RAU RAM / 400 GR / PACK / ALL BRAND",400.0,"VEGE"],["GA-DVH0004","DAUN RAU OM","GRAM","WASTE","SAYUR","DAUN RAU OM / RAU M / 400 GR / PACK / ALL BRAND",400.0,"VEGE"],["GA-DVH0005","DAUN TIA TO","GRAM","WASTE","SAYUR","DAUN TIA TO / TIA TO / 400 GR / PACK ALL BRAND",400.0,""],["GA-DVH0006","DAUN KINH GIOI","GRAM","WASTE","SAYUR","DAUN KINH GIOI / KINH GIOI / 400 GR / PACK / ALL BRAND",400.0,"VEGE"],["CK-VEG0001","DAUN BAWANG CUNG","GRAM","WASTE","SAYUR","DAUN BAWANG CUNG / GREEN ONION / HANH LA / 1000 GR / PACK / ALL BRAND",1000.0,"VEGE"],["CK-VEG0003","DAUN KETUMBAR","GRAM","WASTE","SAYUR","DAUN KETUMBAR / CORIANDER LEAF / NGO RI / 500 GR / PACK / ALL BRAND",500.0,"VEGE"],["CK-VEG0004","DAUN JERUK","GRAM","WASTE","SAYUR","DAUN JERUK / LIME LEAF / LA CHANH / 100 GR / PACK / CK / ALL BRAND",100.0,""],["CK-VEG0006","DAUN MINT","GRAM","WASTE","SAYUR","DAUN MINT / MINT LEAF / HUNG LUI / 400 GR / PACK / ALL BRAND",400.0,"VEGE"],["CK-VEG0008","DAUN PISANG POTONG PANAPRG","GRAM","WASTE","SAYUR","DAUN PISANG POTONG PANAPRG / BANANA LEAF / LA CHUOI CHU NHAT / 300 GR / PACK / ALL BRAND",300.0,"VEGE"],["CK-VEG0016","DAUN PANDAN","GRAM","WASTE","SAYUR","DAUN PANDAN / PANDAN LEAF / LA DUA / 100 GR / PAC",100.0,"VEGE"],["CK-VCW0001","BAWANG PUTIH","GRAM","WASTE","SAYUR","BAWANG PUTIH / GARLIC / TOI / 500 GR / PACK / ALL BRAND",500.0,"VEGE"],["CK-VCW0004","JERUK NIPIS","GRAM","WASTE","SAYUR","JERUK NIPIS / LIME / CHANH / 1000 GR / PACK / ALL BRAND",1000.0,"VEGE"],["CK-VCW0007","CABAI MERAH BESAR","GRAM","WASTE","SAYUR","CABAI MERAH BESAR / BIG RED CHILLI CLEAN / T SNG / 500 GR / PACK / ALL BRAND",500.0,"SAUCE"],["CK-VCW0008","CABAI RAWIT MIX HAU MERAH","GRAM","WASTE","SAYUR","CABAI RAWIT MIX HAU MERAH / RED & GREEN CHILLI BIRD / OT HIEM XANH & DO / 500 GR / PACK / ALL BRAND",500.0,"VEGE"],["CK-VCW0012","SEREH CINCANG","GRAM","WASTE","SAYUR","SEREH CINCANG / LEMONGRASS CHOPPED FRIZER / SA BAM / 200 GR / PACK / ALL BRAND",200.0,"FROZEN"],["CK-VCW0015","JAHE","GRAM","WASTE","SAYUR","JAHE / GINGER / GUNG / 250 GR / PACK / ALL BRAND",250.0,"VEGE"],["CK-VCW0018","TOGE BANGKOK","GRAM","WASTE","SAYUR","TOGE BANGKOK / BEAN SPROUT / GIA DO / 1000 GR / PACK / ALL BRAND",1000.0,"VEGE"],["CK-VCW0019","SELADA KERITING","GRAM","WASTE","SAYUR","SELADA KERITING / CURLY SALADA / XA LACH XOAN / 500 GR / PACK / ALL BRAND",500.0,"VEGE"],["CK-VCW0020","TIMUN JEPANG","GRAM","WASTE","SAYUR","TIMUN JEPANG / CUCUMBER / DUA LEO / 2000 GR / PACK / ALL BRAND",2000.0,"VEGE"],["CK-VCW0033","LETTUCE ICE BERG","GRAM","WASTE","SAYUR","LETTUCE ICE BERG / XA LACH ICEBERG / 500 GR / PACK / CAF / SAIGON NGON (CK NO STOCK, ORDER BEFORE 1 DAYS)",500.0,""],["CK-VCW0043","SEREH JUMBO","GRAM","WASTE","SAYUR","SEREH JUMBO / LEMONGRASS / SA CAY / 500GR / PACK",500.0,"VEGE"],["CK-VCW0045","LEMON IMPORT","GRAM","WASTE","SAYUR","LEMON IMPORT/ CHANH VANG NHAP KHAU / 500 GR / PACK",500.0,""],["CK-VCW0052","BAWANG MERAH PAKAI KULIT","GRAM","WASTE","SAYUR","BAWANG MERAH PAKAI KULIT / SHALLOT / HANH TIM / 500 GR / PACK / ALL BRAND",500.0,"VEGE"],["CK-VEN0001","BAWANG BOMBAY","GRAM","WASTE","SAYUR","BAWANG BOMBAY / ONION / HANH TAY / 1000 GR / PACK / ALL BRAND",1000.0,"VEGE"],["CK-VCW0049","SAYURAN HERB PHO","PCS","WASTE","SAYUR","SAYURAN HERB PHO / VEGY HERB PHO / BOMBAY 1KG + JAHE 150 GR + BAWANG MERAH 200 GR / PACK / ALL BRAND",1.0,"VEGE"],["CK-PCL0001","PICKLE BESAR","GRAM","WASTE","SAYUR","PICKLE BESAR / PICKLE BIG / DO CHUA / 1000 GR / PACK / ALL BRAND",1000.0,"VEGE"],["CK-PCL0004","PICKLE SMALL","GRAM","WASTE","SAYUR","PICKLE SMALL / 1000 GR / PACK / ALL BRAND",1000.0,"VEGE"],["CK-FRN0001","MANGGA APEL MUDA","GRAM","WASTE","SAYUR","MANGGA APEL MUDA / YOUNG MANGO APPLE / XOAI XANH NON / 1000 GR / PACK / ALL BRAND",1000.0,"VEGE"],["CK-FRN0006","PEPAYA MUDA","GRAM","WASTE","SAYUR","PEPAYA MUDA / RAW PAPAYA / DU DU NON / 300 GR / PACK / PBB / FX",300.0,"VEGE"],["CK-CHI0001","TELUR AYAM","PCS","WASTE","PROTEIN","TELUR AYAM / EGG / TRUNG GA/ 2000 GR / PACK / ALL BRAND",30.0,"FROZEN"],["CK-CHI0015","MAYONAISE HOMEMADE","GRAM","WASTE","LAIN","MAYONAISE HOMEMADE / SOT MAYONAISE / 400 GR / PACK / ALL BRAND",400.0,"SAUCE"],["WP-CIW0050","KULIT LUMPIA UK 21.5 X 21.5 CM","PCS","WASTE","LAIN","KULIT LUMPIA UK 21.5 X 21.5 CM / 40 LBR / PACK / 10 PACK / CTN",40.0,"FROZEN"],["CK-PST0001","PASTE PHO BO","PCS","WASTE","LAIN","PASTE PHO BO / NUOC COT PHO BO / 2000 GR / PACK / ALL BRAND",1.0,"SAUCE"],["CK-PST0002","BROTH PHO CHAY","PCS","WASTE","LAIN","BROTH PHO CHAY / NUOC LEO PHO CHAY / 600 GR / PACK / ALL BRAND",1.0,"SAUCE"],["CK-PST0009","BROTH PHO BO ALAMINIT","PCS","WASTE","LAIN","BROTH PHO BO ALAMINIT/NUOC COT PHO BO / 1000 GR / PACK",1.0,"FROZEN"],["CK-BMT0001","BAKSO SAPI HOMEMADE","PCS","WASTE","PROTEIN","BAKSO SAPI HOMEMADE / BO VIEN CK / BEEF BALL / 50 PCS / PACK / 500 GR / ALL BRAND",50.0,"FROZEN"],["CK-BMT0003","SAPI HAM","PCS","WASTE","PROTEIN","SAPI HAM / GIO BO / BEEF SALAMI / 20 PCS / PACK / 200 GR / ALL BRAND",20.0,"FROZEN"],["CK-BMT0004","TENDON","PCS","WASTE","PROTEIN","TENDON / GAN BO / 40 GR / PORTION / 10 POTION / PACK / PBB / DELIGHT",10.0,"FROZEN"],["CK-BMT0051","DAGING SAPI IRIS","PCS","WASTE","PROTEIN","DAGING SAPI IRIS / BO TAI CAT LAT / 40 GR / PORTION / 10 PORTION / PACK",10.0,"FROZEN"],["CK-BMT0037","DAGING SAPI PATTY","PCS","WASTE","PROTEIN","DAGING SAPI PATTY / NEM BO PATTY / BEEF PATTY / 40 GR / PCS / 10 PCS / PACK / PBB / CAF / SAIGON NGON / MDM",10.0,"FROZEN"],["CK-BMT0038","DAGING SAPI TUSUK SEREH","PCS","WASTE","PROTEIN","DAGING SAPI TUSUK SEREH / BO QUAN SA / BEEF WRAPPED LEMON GRASS / 80 GR / PORTION / 5 PORTION / PACK / PBB / CAF / SAIGON NGON",5.0,"FROZEN"],["CK-BMT0041","SENGKEL SLICE","PCS","WASTE","PROTEIN","SENGKEL SLICE / BAP BO CAT LAT / 30 GR / PORTION / 10 PORTION / PACK / PBB / DELIGHT / CAF / CAF NGON / FX",10.0,"FROZEN"],["CK-BMT0044","SUON BO","PCS","WASTE","PROTEIN","SUON BO / IGA SAPI / 300 - 350 GR / PORTION / 5 PORTION / PACK / DELIGHT / NGON",5.0,""],["CK-BMT0047","DAGING SAPI GULUNG LA LOT","PCS","WASTE","PROTEIN","DAGING SAPI GULUNG LA LOT / BEEF IN VINE LEAVES / BO LA LOT / 15 GR / PCS / 5 PCS / TUSUK / 5 TUSUK / 375 GR / PACK / ALL BRAND",5.0,"FROZEN"],["CK-BMT0049","BAKSO SAPI POTONG","PCS","WASTE","PROTEIN","BAKSO SAPI POTONG / BO VIEN CAT / 60 GR / PORTION / 5 PORTION / PACK",5.0,""],["CK-PLT0001","BAKSO AYAM JAMUR","PCS","WASTE","PROTEIN","BAKSO AYAM JAMUR / MOC GA / CHICKEN MUSHROOM MEATBALS / 50 PCS / PACK / 500 GR / ALL BRAND",50.0,"FROZEN"],["CK-PLT0002","BAKSO AYAM JAMUR TUSUK","PCS","WASTE","PROTEIN","BAKSO AYAM JAMUR TUSUK / MOC GA XIEN / CHICKEN MEAT BALL SKEWERS / 6 PCS / TUSUK / 10 TUSUK / PACK / 600 GR / PBB / DELIGHT / MDM",10.0,"FROZEN"],["CK-PLT0004","AYAM HAM GORENG","PCS","WASTE","PROTEIN","AYAM HAM GORENG / CHA CHIEN / CHICKEN HAM / 20 PCS / PACK / 200 GR / ALL BRAND",20.0,"FROZEN"],["CK-PLT0007","SELAI DAGING AYAM","PCS","WASTE","PROTEIN","SELAI DAGING AYAM / PATE GA / CHICKEN PATE / 300 GR / PACK / ALL BRAND",300.0,"FROZEN"],["CK-PLT0011","AYAM PANGGANG","PCS","WASTE","PROTEIN","AYAM PANGGANG / GA NUONG / BBQ CHICKEN / 100 GR / PCS / 5 PCS / PACK / ALL BRAND",5.0,"FROZEN"],["CK-PLT0020","DADA AYAM SUWIR","PCS","WASTE","PROTEIN","DADA AYAM SUWIR / CHA BONG GA/ CHIKEN SHREDDED / 500 GR / PACK / ALL BRAND",500.0,""],["CK-PLT0028","AYAM PHO","PCS","WASTE","PROTEIN","AYAM PHO / GA PHO / CHICKEN PHO / 100 GR / PCS / 5 PCS / PACK / ALL BRAND",5.0,"FROZEN"],["CK-PLT0037","PAHA AYAM MADU BBQ","PCS","WASTE","PROTEIN","PAHA AYAM MADU BBQ / CHICKEN LEG BBQ / DUI GA NUONG MAT ONG / 300 GR / PCS / 5 PCS / PACK / PBB",500.0,"FROZEN"],["CK-PLT0017","PAHA AYAM BUMBU KUNING","PCS","WASTE","PROTEIN","PAHA AYAM BUMBU KUNING / DUI GA HOI AN / CHICKEN HOI AN / 240 - 260 GR / PCS / 5 PCS / DONG KHOI",5.0,""],["CK-PLT0042","CHA HUE GA","GRAM","WASTE","PROTEIN","CHA HUE GA / 40 GR / PCS / 10 PCS / PACK",5.0,"FROZEN"],["CK-PLT0043","AYAM CAMPUR TELUR","PCS","WASTE","PROTEIN","AYAM CAMPUR TELUR / CHA TRUNG / MEATLOAF / 50 GR / PCS / 5 PCS / PACK / PBB / DELIGHT / MDM / SAIGON NGON",5.0,"FROZEN"],["CK-PLT0045","SATE AYAM","PCS","WASTE","PROTEIN","SATE AYAM / GA LUI /CHICKEN SKEWER / 50 GR / TUSUK / 10 TUSUK / PACK / PBB / MDM / CAF",10.0,"FROZEN"],["CK-PLT0046","SOSIS AYAM","PCS","WASTE","PROTEIN","SOSIS AYAM / NEM NUONG / 80 GR / 1 SKEWERS / 5 SKEWERS / PACK / ALL BRAND",5.0,"FROZEN"],["CK-PLT0048","CANH GA BACH HOA","PCS","WASTE","PROTEIN","CANH GA BACH HOA / SAYAP AYAM ISI DAGING AYAM GORENG / 5 PCS / PACK / PBB",10.0,"FROZEN"],["CK-PLT0057","TRUNG BACH HOA","PCS","WASTE","PROTEIN","TRUNG BACH HOA / 10 PCS / PACK / DELIGHT / PBB",5.0,"FROZEN"],["CK-PLT0058","PAHA AYAM UTUH FRESH","PCS","WASTE","PROTEIN","PAHA AYAM UTUH FRESH / DUI GA FRESH / 260-300 GR / 5 PCS / PACK / DELIGHT / CAFE",5.0,""],["CK-PLT0059","PAHA AYAM UTUH FRESH","PCS","WASTE","PROTEIN","PAHA AYAM UTUH FRESH / DUI GA FRESH / 240-280 GR / 5 PCS / PACK / DELIGHT / CAFE",5.0,""],["CK-PLT0061","BAKSO AYAM POTONG","PCS","WASTE","PROTEIN","BAKSO AYAM POTONG / GA VIEN CAT / 60 GR / PORTION / 5 PORTION / PACK",10.0,""],["CK-PLT0060","DADA AYAM FRESH","PCS","WASTE","PROTEIN","DADA AYAM FRESH / UC GA FRESH / 100 GR / PCS / 5 PCS / PACK",5.0,""],["CK-SEA0004","UDANG PANCET 45-50","PCS","WASTE","PROTEIN","UDANG PANCET 45-50 / TOM SU 45 - 50 / PRAWN 45 - 50 / 22 PCS / PACK / MDM / PBB",20.0,"FROZEN"],["CK-SEA0013","BAKSO IKAN","PCS","WASTE","PROTEIN","BAKSO IKAN / CA VIEN CHIEN / FISH BALL / 80 GR / PORTION / 10 PORTION / PACK / 800GR / PBB / MDM",10.0,"FROZEN"],["CK-SEA0025","CUMI BASIC","PCS","WASTE","PROTEIN","CUMI BASIC / SQUID CUT / 500 GR / MUC CAT LAT / PACK / PBB / MDM / DELIGHT",10.0,"FROZEN"],["CK-SEA0019","BAKSO UDANG VIETNAME","PCS","WASTE","PROTEIN","BAKSO UDANG VIETNAME / TOM VIEN CHIEN / PRAWN BALL / 5 PCS / TUSUK / 10 TUSUK / PACK / 600 GR / PBB / FX",10.0,"FROZEN"],["CK-SEA0032","CHA HUE CA","PCS","WASTE","PROTEIN","CHA HUE CA / 40 GR / PCS / 10 PCS / PACK",10.0,"FROZEN"],["CK-SEA0048","BAKSO UDANG POTONG","PCS","WASTE","PROTEIN","BAKSO UDANG POTONG / TOM VIEN CAT / 60 GR / PORTION / 5 PORTION / PACK",10.0,""],["CK-SEA0049","BAKSO IKAN POTONG","PCS","WASTE","PROTEIN","BAKSO IKAN POTONG / CA VIEN CAT / 60 GR / PORTION / 5 PORTION / PACK",10.0,""],["CK-FNR0009","CHA GIO ANSEN","PCS","WASTE","PROTEIN","CHA GIO ANSEN / CHA GIO HAT SEN / LOTUS SEED SPRING ROOL / 10 ROLLS / PACK /DELIGHT / CAF / SAIGON NGON",10.0,"FROZEN"],["CK-FNR0025","CHA GIO UDANG AYAM","PCS","WASTE","PROTEIN","CHA GIO UDANG AYAM / CHA GIO TOM GA / CHICKEN PRAWN SPRING ROLL / 10 ROLLS / PACK / 600GR / ALL BRAND",10.0,"FROZEN"],["CK-PLT0035","FRIED WONTON WITH CHICKEN, SHRIPM AND MUSHROOM","PCS","WASTE","PROTEIN","FRIED WONTON WITH CHICKEN, SHRIPM AND MUSHROOM / HOANH THANH CHIEN / 20 GR / PCS / 2 PCS / TUSUK / 5 TUSUK / PACK",10.0,"FROZEN"],["CK-FNR0019","FILLING CHAY PHO","PCS","WASTE","PROTEIN","FILLING CHAY PHO / 80 GR / PORTION / 5 PORTION / PACK / ALL BRAND",5.0,"FROZEN"],["CK-FNR0020","FILLING CHAY GENERAL","PCS","WASTE","PROTEIN","FILLING CHAY GENERAL / 80 GR / PORTION / 5 PORTION / PACK / ALL BRAND",5.0,"FROZEN"],["CK-FNR0023","CHA GIO BO LALOT","PCS","WASTE","PROTEIN","CHA GIO BO LALOT / 10 PORTION / PACK",10.0,"FROZEN"],["CK-FNR0022","CHA GIO MAYO HAI SAN","PCS","WASTE","PROTEIN","CHA GIO MAYO HAI SAN / 10 ROLLS / BOX / PACK / 50 GR / ROLL / DELIGHT",10.0,"FROZEN"],["CK-FNR0026","BRAISE TOFU","PCS","WASTE","PROTEIN","BRAISE TOFU / DAU HU RIM / 1 PCS / PORTION / 5 PORTION / PACK / ALL BRAND",5.0,"FROZEN"],["CK-FNR0035","TOFU GORENG ISI AYAM","PCS","WASTE","PROTEIN","TOFU GORENG ISI AYAM / DAU HU NHOI THIT / MINCE CHICKEN STUFF IN TOFU / 10 PCS / PACK / PBB",10.0,"FROZEN"],["CK-SAU0048","HOT SAUCE","GRAM","WASTE","LAIN","HOT SAUCE/ SOT OT CAY / 600 GR / BTL / ALL BRAND",600.0,"SAUCE"],["CK-SAU0003","SAUCE SATE VEGAN","GRAM","WASTE","LAIN","SAUCE SATE VEGAN / SOT SATE CHAY / 400 GR / CUP / ALL BRAND",400.0,"SAUCE"],["CK-SAU0005","PEANUT SAUCE","GRAM","WASTE","LAIN","PEANUT SAUCE / SOT DAU PHONG / 500 ML / BOTTLE / ALL BRAND",500.0,"SAUCE"],["CK-SAU0007","KICAP IKAN COM TAM","GRAM","WASTE","LAIN","KICAP IKAN COM TAM / NUOC MAM COM TAM / 500 ML / BOTTLE / ALL BRAND",500.0,"SAUCE"],["CK-SAU0008","KICAP IKAN SERVICE","GRAM","WASTE","LAIN","KICAP IKAN SERVICE/ NUOC MAM CHUA NGOT / 1500 ML / BOTTLE / ALL BRAND",1500.0,"SAUCE"],["CK-SAU0009","KICAP IKAN VEGAN","GRAM","WASTE","LAIN","KICAP IKAN VEGAN / NUOC MAM CHAY / 500 ML / BOTTLE / ALL BRAND",500.0,"SAUCE"],["CK-SAU0011","SALADA SAUCE","GRAM","WASTE","SAYUR","SALADA SAUCE / SOT MAM GOI / 500 ML / BOTTLE / ALL BRAND",500.0,"VEGE"],["CK-SAU0012","SAUCE SESAME","GRAM","WASTE","LAIN","SAUCE SESAME / SAUCE ME / 500 ML / BOTTLE / ALL BRAND",500.0,"SAUCE"],["CK-SAU0014","SAUCE SAUTEED","GRAM","WASTE","LAIN","SAUCE SAUTEED / SOT BO XAO / 500 ML / BOTTLE / ALL BRAND",500.0,"SAUCE"],["CK-SAU0017","SAUCE SAYAP AYAM","GRAM","WASTE","LAIN","SAUCE SAYAP AYAM / SOT CANH GA / 500 GR / BTL / CAF / SAIGON NGON",500.0,""],["CK-SAU0019","SAUCE GARAM CABAI","GRAM","WASTE","LAIN","SAUCE GARAM CABAI / SOT MUOI OT / 400 GR / CUP / ALL BRAND",400.0,"SAUCE"],["CK-SAU0026","PASTE NASI KUNING","PCS","WASTE","LAIN","PASTE NASI KUNING/ SOT COM HOI AN / 220 GR / PCS / PBB / CAF",5.0,"FROZEN"],["CK-SAU0047","GREEN CHILLI SAUCE","GRAM","WASTE","LAIN","GREEN CHILLI SAUCE / 600 GR / BTL / PBB / DELIGHT / CAFÃ? / SAIGON NGON",600.0,"SAUCE"],["CK-SAU0030","SAUCE SATE TERASI","GRAM","WASTE","LAIN","SAUCE SATE TERASI / SOT SATE MAM RUOC / 400 GR / CUP / ALL BRAND",400.0,"SAUCE"],["CK-SAU0033","AIR HERB PHO","GRAM","WASTE","LAIN","AIR HERB PHO / NUOC MUI PHO / 500 ML / BTL / CAFE / SAIGON NGON / DELIGHT",500.0,"SAUCE"],["CK-SAU0051","SAUCE PHO TRON","GRAM","WASTE","LAIN","SAUCE PHO TRON / 500 ML / BOTTLE / PBB KARAWACI",500.0,"SAUCE"],["CK-SAU0068","SAUCE PEANUT NEM NUONG","GRAM","WASTE","LAIN","SAUCE PEANUT NEM NUONG / 400 GR / CUP / BRAND PBB",400.0,"SAUCE"],["CK-SAU0069","SAUCE OLES BBQ HOME MADE","GRAM","WASTE","LAIN","SAUCE OLES BBQ HOME MADE / 500 GR / BTL",500.0,"SAUCE"],["CK-SAU0075","PASTE HU TIEU","PCS","WASTE","LAIN","PASTE HU TIEU / 200 GR / PCS / 5 PCS / PACK / ALL BRAND",5.0,"FROZEN"],["CK-SAU0092","SAUCE HOISIN BBQ HOMEMADE","GRAM","WASTE","LAIN","SAUCE HOISIN BBQ HOMEMADE / 600 GR / BOTTLE",600.0,""],["CK-OTC0003","NASI GORENG","PCS","WASTE","LAIN","NASI GORENG / COM CHIEN / 300 GR / PORTION / 10 PORTION / PACK / ALL BRAND",10.0,"FROZEN"],["CK-OTC0009","KULIT LUMPIA GORENG","PCS","WASTE","LAIN","KULIT LUMPIA GORENG / BANH TRANG CHIEN / 20 PCS / PACK / DELIGHT dl",20.0,"DRY GOOD FOOD"],["CK-OTC0012","MINYAK AYAM","PCS","WASTE","LAIN","MINYAK AYAM / CHICKEN FAT OIL / MO GA / 200 GR / PORTION / 5 PORTION / ALL BRAND",5.0,"FROZEN"],["CK-OTC0017","KWETIAU 4MM COOK","PCS","WASTE","LAIN","KWETIAU 4MM COOK / BANH PHO 4MM / 160 GR / PORTION / 10 PORTION / PACK / ALL BRAND",10.0,"VINA PHO"],["CK-OTC0013","MINYAK BAWANG GORENG","PCS","WASTE","LAIN","MINYAK BAWANG GORENG / DAU HANH / 500 ML / BTL / ALL BRAND",500.0,"DRY GOOD FOOD"],["CK-OTC0032","VINA PHO KIDS","PCS","WASTE","LAIN","VINA PHO KIDS / KWETIAU 4MM COOK / BANH PHO 4MM / 70 GR / PORTION / 6 PORTION / PACK / PBB",6.0,"VINA PHO"],["CK-CIW0058","KWETIAW 4MM","PCS","WASTE","LAIN","KWETIAW 4MM / KWETIAU COOK / 150 GR / PORTION / 10 PORTION / PACK / ALL BRAND",10.0,""],["CK-BRY0001","BANH MI","PCS","WASTE","LAIN","BANH MI / BAGUETTE VIETNAM / 1 PCS / PACK / ALL BRAND",1.0,"BANH MI"],["CK-BRY0008","CAKWE","PCS","WASTE","LAIN","CAKWE / GIO CHAO QUAY / 10 PCS / PACK / ALL BRAND",10.0,"BANH MI"],["CK-BRY0016","GARLIC BUTTER FILMA","GRAM","WASTE","LAIN","GARLIC BUTTER FILMA / 400 GR / PACK / MDM / PBB / DKC",400.0,"FROZEN"],["CK-DSR0001","CHE KHOAI MON","PCS","WASTE","LAIN","CHE KHOAI MON / 150 GR / PACK / 5 PACK / BOX / ALL BRAND",5.0,""],["CK-DSR0002","CHE BA MAU","PCS","WASTE","LAIN","CHE BA MAU / 210 GR / PACK / ALL BRAND",10.0,""],["CK-DSR0005","PISANG GORENG","PCS","WASTE","LAIN","PISANG GORENG / CHUOI CHIEN / 160 GR / PACK / 5 PACK / BOX / ALL BRAND",10.0,"FROZEN"],["CK-DSR0006","FLAN CAKE","PCS","WASTE","LAIN","FLAN CAKE / 5 PACK / BOX / ALL BRAND / PBB / MDM",5.0,"DESSERT"],["CK-DSR0008","THAI MILK TEA FLAN CAKE","PCS","WASTE","LAIN","THAI MILK TEA FLAN CAKE / 5 PACK / BOX / PBB / MDM",5.0,""],["CK-DSR0013","SAM BO LUONG","PCS","WASTE","LAIN","SAM BO LUONG / 210 GR / PACK / 5 PACK / BOX / ALL BRAND",5.0,"DESSERT"],["CK-DSR0022","SUSU SANTAN MASAK","PCS","WASTE","LAIN","SUSU SANTAN MASAK / NUOC COT DUA / 50 GR / PORTION / 10 PORTION / BOX / ALL BRAND",10.0,""],["CK-DSR0028","FLAN CAKE THAI GREEN TEA KECIL","PCS","WASTE","LAIN","FLAN CAKE THAI GREEN TEA KECIL / 5 PCS / BOX / PBB / MDM",5.0,""],["CK-DSR0031","CHE KHOAI DEO","PCS","WASTE","LAIN","CHE KHOAI DEO / 5 PORTION / BOX / PBB / MDM",5.0,"DESSERT"],["CK-DSR0032","GRANDMA SWEET TOFU","PCS","WASTE","LAIN","GRANDMA SWEET TOFU / TAHU MANIS / 5 PCS / BOX / PBB",5.0,"DESSERT"],["CK-BRD0001","KUMQUAT LIQUID","ML","WASTE","LAIN","KUMQUAT LIQUID / NUOC TAC VAT / 500 ML / BTL / DELIGHT / CAF / SAIGON NGON / MDM",500.0,"BAR DRINK"],["CK-BRD0002","SIMPLE SYRUP","ML","WASTE","LAIN","SIMPLE SYRUP / NUOC DUONG / 1500 ML / BTL / ALL BRAND",1500.0,"BAR DRINK"],["CK-BRD0004","LIME LEMONGRASS","PCS","WASTE","LAIN","LIME LEMONGRASS / NUOC CHANH SA / 230 ML / BTL / PBB",1.0,""],["CK-BRD0006","KOPI SUSU","PCS","WASTE","LAIN","KOPI SUSU / CA PHE SUA DA / 230 ML / BTL / PBB",1.0,""],["CK-BRD0007","THAI MILK TEA","PCS","WASTE","LAIN","THAI MILK TEA / TRA THAI / 230 ML / BTL / PBB",1.0,"BAR DRINK"],["CK-BRD0008","VIETNAMESE LEMON TEA","PCS","WASTE","LAIN","VIETNAMESE LEMON TEA / TRA CHANH / 230 ML / BTL / PBB",1.0,""],["CK-BRD0009","FRESH KUMQUAT","PCS","WASTE","LAIN","FRESH KUMQUAT/ NUOC EP TAC / 230 ML / BTL / PBB",1.0,""],["CK-BRD0019","ALOVERA","PCS","WASTE","LAIN","ALOVERA / NUOC NHA DAM/ 230 ML / BTL / PBB",1.0,""],["CK-BRD0026","ROSELA TEA","PCS","WASTE","LAIN","ROSELA TEA / TRA ATISO DO/ 230 ML / BTL / PBB",1.0,""],["CK-BRD0028","ROSELA TEA","ML","WASTE","LAIN","ROSELA TEA / 1500 ML / BTL / PBB",1500.0,"BAR DRINK"],["CK-BRD0030","BONALIE LYCHEE SYRUP","ML","WASTE","LAIN","BONALIE LYCHEE SYRUP / 700 ML / BOTTLE / 6 / CARTON",700.0,"DRY GOOD FOOD"],["CK-BRD0034","THAI GREEN MILK TEA","PCS","WASTE","LAIN","THAI GREEN MILK TEA / 230 ML / BTL / PBB",1.0,""]],"sisa":[["PBB-GRG-017","BANH MI BUTTER GARLIC","PCS","WASTE","","BANH MI BUTTER GARLIC",1.0,"WASTE"],["PBB-GRG-016","BANH MI BUTTER SUGAR","PCS","WASTE","","BANH MI BUTTER SUGAR",1.0,"WASTE"],["PBB-GRG-010","BANH MI CHIEN CHAO GA","PCS","WASTE","","BANH MI CHIEN CHAO GA",1.0,"WASTE"],["PBB-SROLL-002","BANH PHO CUON BO","PCS","WASTE","","BANH PHO CUON BO",1.0,"WASTE"],["PBB-SROLL-003","BANH PHO CUON GA","PCS","TERIMINGAN","","BANH PHO CUON GA",1.0,"WASTE"],["PBB-FROLL-003","BANH TRANG CUON SA TE","PCS","WASTE","","BANH TRANG CUON SA TE",1.0,"WASTE"],["PBB-EX-PHO-021","CAKWE","PCS","WASTE","","CAKWE",1.0,"WASTE"],["PBB-GRG-026","CHA GIO BO LA LOT","PCS","WASTE","","CHA GIO BO LA LOT",1.0,"WASTE"],["PBB-GRG-003","CHA GIO MAYO HAI SAN","PCS","WASTE","","CHA GIO MAYO HAI SAN",1.0,"WASTE"],["PBB-GRG-001","CHA GIO TOM GA","PCS","WASTE","","CHA GIO TOM GA",1.0,"WASTE"],["PBB-GRG-002","CHA GIO VEGAN","PCS","WASTE","","CHA GIO VEGAN",1.0,"WASTE"],["PBB-GRG-038","CHANH GA BACH HOA","PCS","WASTE","","CHANH GA BACH HOA",1.0,"WASTE"],["PBB-GRG-014","CHUOI CHIEN","PCS","WASTE","","CHUOI CHIEN",1.0,"WASTE"],["PBB-GRG-011","DAU HU","PCS","WASTE","","DAU HU",1.0,"WASTE"],["PBB-FROLL-005","GOI CUON BO","PCS","WASTE","","GOI CUON BO",1.0,"WASTE"],["PBB-FROLL-001","GOI CUON TOM","PCS","WASTE","","GOI CUON TOM",1.0,"WASTE"],["PBB-FROLL-004","GOI CUON VEGAN","PCS","WASTE","","GOI CUON VEGAN",1.0,"WASTE"],["PBB-SLD-002","GOI DU DU XOI GA","PCS","TERIMINGAN","","GOI DU DU XOI GA",1.0,"WASTE"],["PBB-SLD-001","GOI DU DU XOI TOM","PCS","WASTE","","GOI DU DU XOI TOM",1.0,"WASTE"],["PBB-GRG-004","HOANH THAN CHIEN","PCS","WASTE","","HOANH THAN CHIEN",1.0,"WASTE"],["PBB-FROLL-002","NEM NUON CUON","PCS","TERIMINGAN","","NEM NUON CUON",1.0,"WASTE"],["PBB-GRG-041","TRUNG BACH HOA CUT","PCS","WASTE","","TRUNG BACH HOA CUT",1.0,"WASTE"],["PBB-GRG-021","BO LA LOT","PCS","TERIMINGAN","","BO LA LOT",1.0,"TRIMMINGAN"],["PBB-GRG-023","BO QUAN SA","PCS","TERIMINGAN","","BO QUAN SA",1.0,"TRIMMINGAN"],["PBB-GRG-022","BO QUAN SA SPICY","PCS","TERIMINGAN","","BO QUAN SA SPICY",1.0,"TRIMMINGAN"],["PBB-GRG-018","DUI GA NUONG","PCS","TERIMINGAN","","DUI GA NUONG",1.0,"TRIMMINGAN"],["PBB-GRG-025","GA LUI","PCS","TERIMINGAN","","GA LUI",1.0,"TRIMMINGAN"],["PBB-GRG-024","GA LUI MUOI OT","PCS","TERIMINGAN","","GA LUI MUOI OT",1.0,"TRIMMINGAN"],["PBB-GRG-019","GA NUONG","PCS","TERIMINGAN","","GA NUONG",1.0,"TRIMMINGAN"],["PBB-EX-BMI-002","NEM BO PATTY","PCS","TERIMINGAN","","NEM BO PATTY",1.0,"TRIMMINGAN"],["PBB-GRG-020","NEM NUONG","PCS","TERIMINGAN","","NEM NUONG",1.0,"TRIMMINGAN"],["PBB-GRG-008","CA VIEN CHIEN","PCS","TERIMINGAN","","CA VIEN CHIEN",1.0,"KE_PHO|Pho Sa Te Ca Vien"],["PBB-GRG-040","CHA HUE CA","PCS","TERIMINGAN","","CHA HUE CA",1.0,"KE_PHO|cha chien (1 = 2 pcs)"],["PBB-GRG-032","CHA HUE CA NUONG","PCS","TERIMINGAN","","CHA HUE CA NUONG",1.0,"KE_PHO|cha chien (1 = 2 pcs)"],["PBB-GRG-039","CHA HUE GA","PCS","TERIMINGAN","","CHA HUE GA",1.0,"KE_PHO|cha chien (1 = 2 pcs)"],["PBB-GRG-030","CHA HUE GA NUONG","PCS","TERIMINGAN","","CHA HUE GA NUONG",1.0,"KE_PHO|cha chien (1 = 2 pcs)"],["PBB-GRG-007","MOC GA CHIEN","PCS","TERIMINGAN","","MOC GA CHIEN",1.0,"KE_PHO|Pho Moc Vien / Ga"],["PBB-GRG-006","MOC GA CHIEN SPICY","PCS","TERIMINGAN","","MOC GA CHIEN SPICY",1.0,"KE_PHO|Pho Moc Vien / Ga"],["PBB-GRG-009","TOM VIEN CHIEN","PCS","TERIMINGAN","","TOM VIEN CHIEN",1.0,"KE_PHO|Pho Sa Te Tom Vien"]],"fresh":[["PBB-GRG-020","NEM NUONG","PCS","FRESH TERIMINGAN","","NEM NUONG",1.0,""],["PBB-GRG-024","GA LUI MUOI OT","PCS","FRESH TERIMINGAN","","GA LUI MUOI OT",1.0,""],["PBB-GRG-025","GA LUI","PCS","FRESH TERIMINGAN","","GA LUI",1.0,""],["PBB-GRG-022","BO QUAN SA SPICY","PCS","FRESH TERIMINGAN","","BO QUAN SA SPICY",1.0,""],["PBB-GRG-023","BO QUAN SA","PCS","FRESH TERIMINGAN","","BO QUAN SA",1.0,""]],"menu":[["PBB-TEA-TVIE-008","JASMINE TEA","PCS","WASTE","JADI","JASMINE TEA / TEA",1,"TEA"],["PBB-PHS-PASG-004","PHO BO TAI","PCS","WASTE","JADI","PHO BO TAI / PHO SOUP",1,"PHO SOUP"],["PBB-PHS-PASG-002","PHO SIGNATURE","PCS","WASTE","JADI","PHO SIGNATURE / PHO SOUP",1,"PHO SOUP"],["PBB-PHS-PASG-005","PHO BO CHIN","PCS","WASTE","JADI","PHO BO CHIN / PHO SOUP",1,"PHO SOUP"],["PBB-APT-FGRG-001","CHA GIO BA BA","PCS","WASTE","JADI","CHA GIO BA BA / CHA GIO BA BA DISC / APPETIZER",1,"APPETIZER"],["PBB-APT-FGRD-002","GA NUONG","PCS","WASTE","JADI","GA NUONG / GA NUONG DISC / APPETIZER",1,"APPETIZER"],["PBB-APT-FGRG-013","CAKWE","PCS","WASTE","JADI","CAKWE / APPETIZER",1,"APPETIZER"],["PBB-APT-FROL-001","GOI CUON TOM","PCS","WASTE","JADI","GOI CUON TOM / GOI CUON TOM DISC / APPETIZER",1,"APPETIZER"],["PBB-DRK-DSDR-001","AQUA","PCS","WASTE","JADI","AQUA / DRINKS",1,"DRINKS"],["PBB-PHS-PASG-001","PHO BA BA DAC BIET","PCS","WASTE","JADI","PHO BA BA DAC BIET / PHO SOUP",1,"PHO SOUP"],["PBB-PHS-PHSM-001","KIDS PHO BO CHIN","PCS","WASTE","JADI","KIDS PHO BO CHIN / PHO SOUP",1,"PHO SOUP"],["PBB-PHS-PHST-001","PHO SA TE BO","PCS","WASTE","JADI","PHO SA TE BO / PHO SOUP",1,"PHO SOUP"],["PBB-APT-FGRD-007","GA LUI MUOI OT","PCS","WASTE","JADI","GA LUI MUOI OT / GA LUI MUOI OT DISC / APPETIZER",1,"APPETIZER"],["PBB-APT-FGRD-006","BO QUAN SA","PCS","WASTE","JADI","BO QUAN SA / BO QUAN SA DISC / APPETIZER",1,"APPETIZER"],["PBB-APT-FGRD-005","BO QUAN SA SPICY","PCS","WASTE","JADI","BO QUAN SA SPICY / BO QUAN SA SPICY DISC / APPETIZER",1,"APPETIZER"],["PBB-APT-FGRD-008","GA LUI","PCS","WASTE","JADI","GA LUI / GA LUI DISC / APPETIZER",1,"APPETIZER"],["PBB-TEA-TVIE-007","JASMINE TEA HOT","PCS","WASTE","JADI","JASMINE TEA HOT / TEA",1,"TEA"],["PBB-DRK-DBTL-008","THAI MILK TEA","PCS","WASTE","JADI","THAI MILK TEA / DRINKS",1,"DRINKS"],["PBB-PHS-PASG-006","PHO BO VIEN","PCS","WASTE","JADI","PHO BO VIEN / PHO SOUP",1,"PHO SOUP"],["PBB-EXF-EOTH-003","TELUR (POACHED EGG)","PCS","WASTE","JADI","TELUR (POACHED EGG) / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-APT-FGRD-003","NEM NUONG","PCS","WASTE","JADI","NEM NUONG / NEM NUONG DISC / APPETIZER",1,"APPETIZER"],["PBB-BMI-BMIB-003","BANH MI GA NUONG","PCS","WASTE","JADI","BANH MI GA NUONG / BANH MI",1,"BANH MI"],["PBB-APT-FGRG-008","CA VIEN CHIEN","PCS","WASTE","JADI","CA VIEN CHIEN / CA VIEN CHIEN DISC / APPETIZER",1,"APPETIZER"],["PBB-APT-FGRG-009","TOM VIEN CHIEN","PCS","WASTE","JADI","TOM VIEN CHIEN / TOM VIEN CHIEN DISC / APPETIZER",1,"APPETIZER"],["PBB-APT-FGRG-006","MOC GA CHIEN SPICY","PCS","WASTE","JADI","MOC GA CHIEN SPICY / MOC GA CHIEN SPICY DISC / APPETIZER",1,"APPETIZER"],["PBB-APT-FGRG-004","CHA GIO VEGAN","PCS","WASTE","JADI","CHA GIO VEGAN / CHA GIO VEGAN DISC / APPETIZER",1,"APPETIZER"],["PBB-PHS-PASG-007","PHO MOC VIEN","PCS","WASTE","JADI","PHO MOC VIEN / PHO SOUP",1,"PHO SOUP"],["PBB-BMI-BMIB-009","BANH MI BUTTER GARLIC","PCS","WASTE","JADI","BANH MI BUTTER GARLIC / BANH MI BUTTER GARLIC DISC / BANH MI",1,"BANH MI"],["PBB-APT-FGRG-007","MOC GA CHIEN DISC","PCS","WASTE","JADI","MOC GA CHIEN / MOC GA CHIEN DISC / APPETIZER DISC",1,"APPETIZER DISC"],["PBB-APT-FROL-003","BANH TRANG CUON SA TE","PCS","WASTE","JADI","BANH TRANG CUON SA TE / BANH TRANG CUON SA TE DISC / APPETIZER",1,"APPETIZER"],["PBB-BMI-BMIB-001","BANH MI BO LEMONGRASS","PCS","WASTE","JADI","BANH MI BO LEMONGRASS / BANH MI",1,"BANH MI"],["PBB-DRK-DBTL-007","LIME LEMONGRASS","PCS","WASTE","JADI","LIME LEMONGRASS / DRINKS",1,"DRINKS"],["PBB-APT-FGRD-009","BO NUONG PATTY DISC","PCS","WASTE","JADI","BO NUONG PATTY / BO NUONG PATTY DISC / APPETIZER DISC",1,"APPETIZER DISC"],["PBB-APT-FGRG-014","DAU HU DON THIT CHIEN","PCS","WASTE","JADI","DAU HU DON THIT CHIEN / DAU HU DON THIT CHIEN DISC / APPETIZER",1,"APPETIZER"],["PBB-DRK-DBTL-004","VIETNAMESE ICED LIME TEA","PCS","WASTE","JADI","VIETNAMESE ICED LIME TEA / DRINKS",1,"DRINKS"],["PBB-EXF-EOTH-008","DAUN KETUMBAR (5G)","PCS","WASTE","JADI","DAUN KETUMBAR (5G) / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-APT-FGRG-005","HOANH THANH CHIEN","PCS","WASTE","JADI","HOANH THANH CHIEN / HOANH THANH CHIEN DISC / APPETIZER",1,"APPETIZER"],["PBB-APT-FROL-002","NEM NUONG CUON DISC","PCS","WASTE","JADI","NEM NUONG CUON / NEM NUONG CUON DISC / APPETIZER DISC",1,"APPETIZER DISC"],["PBB-BSL-SBUN-003","BUN GA NUONG","PCS","WASTE","JADI","BUN GA NUONG / BUN SALAD",1,"BUN SALAD"],["PBB-APT-FROL-004","GOI CUON VEGAN","PCS","WASTE","JADI","GOI CUON VEGAN / GOI CUON VEGAN DISC / APPETIZER",1,"APPETIZER"],["PBB-PHS-PASG-009","VEGAN PHO","PCS","WASTE","JADI","VEGAN PHO / PHO SOUP",1,"PHO SOUP"],["PBB-APT-FGRD-004","BO LA LOT","PCS","WASTE","JADI","BO LA LOT / BO LA LOT DISC / APPETIZER",1,"APPETIZER"],["PBB-PHS-PASG-008","PHO GA","PCS","WASTE","JADI","PHO GA / PHO SOUP",1,"PHO SOUP"],["PBB-PHS-PHSM-002","KIDS PHO BO VIEN","PCS","WASTE","JADI","KIDS PHO BO VIEN / PHO SOUP",1,"PHO SOUP"],["PBB-APT-FROL-005","GOI CUON BO","PCS","WASTE","JADI","GOI CUON BO / GOI CUON BO DISC / APPETIZER",1,"APPETIZER"],["PBB-APT-FGRD-011","CHA HUE CA NUONG","PCS","WASTE","JADI","CHA HUE CA NUONG / CHA HUE CA NUONG DISC / APPETIZER",1,"APPETIZER"],["PBB-RCE-CMTM-005","COM TAM GA NUONG (NASI PUTIH)","PCS","WASTE","JADI","COM TAM GA NUONG (NASI PUTIH) / RICE",1,"RICE"],["PBB-APT-FGRG-003","CHA GIO MAYO HAI SAN","PCS","WASTE","JADI","CHA GIO MAYO HAI SAN / CHA GIO MAYO HAI SAN DISC / APPETIZER",1,"APPETIZER"],["PBB-DRK-DBTL-002","ALOE VERA","PCS","WASTE","JADI","ALOE VERA / DRINKS",1,"DRINKS"],["PBB-APT-FGRG-017","CHUOI CHIEN","PCS","WASTE","JADI","CHUOI CHIEN / CHUOI CHIEN DISC / APPETIZER",1,"APPETIZER"],["PBB-DRK-DBTL-001","FRESH KUMQUAT","PCS","WASTE","JADI","FRESH KUMQUAT / DRINKS",1,"DRINKS"],["PBB-EXF-EBEF-001","BO VIEN (BAKSO SAPI)","PCS","WASTE","JADI","BO VIEN (BAKSO SAPI) / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-DRK-DBTL-003","CA PHE SUA DA","PCS","WASTE","JADI","CA PHE SUA DA / DRINKS",1,"DRINKS"],["PBB-APT-FGRG-016","TRUNG CUT BACH HOA","PCS","WASTE","JADI","TRUNG CUT BACH HOA / TRUNG CUT BACH HOA DISC / APPETIZER",1,"APPETIZER"],["PBB-APT-FGRG-012","BANH MI CHIEN CHAO GA","PCS","WASTE","JADI","BANH MI CHIEN CHAO GA / BANH MI CHIEN CHAO GA DISC / APPETIZER",1,"APPETIZER"],["PBB-BMI-BMIB-002","BANH MI BO NUONG PATTY","PCS","WASTE","JADI","BANH MI BO NUONG PATTY / BANH MI",1,"BANH MI"],["PBB-PHS-PHST-002","PHO SA TE CA VIEN","PCS","WASTE","JADI","PHO SA TE CA VIEN / PHO SOUP",1,"PHO SOUP"],["PBB-PHS-PHST-003","PHO SA TE HAI SAN","PCS","WASTE","JADI","PHO SA TE HAI SAN / PHO SOUP",1,"PHO SOUP"],["PBB-EXF-ERIC-001","EX COM TAM","PCS","WASTE","JADI","EX COM TAM / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-EXF-EBEF-002","BO TAI (DAGING SAPI IRIS)","PCS","WASTE","JADI","BO TAI (DAGING SAPI IRIS) / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-APT-FGRG-002","CHA GIO BO LA LOT","PCS","WASTE","JADI","CHA GIO BO LA LOT / CHA GIO BO LA LOT DISC / APPETIZER",1,"APPETIZER"],["PBB-APT-FGRD-010","CHA HUE GA NUONG","PCS","WASTE","JADI","CHA HUE GA NUONG / CHA HUE GA NUONG DISC / APPETIZER",1,"APPETIZER"],["PBB-EXF-ENOD-002","KWETIAU","PCS","WASTE","JADI","KWETIAU / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-PHS-PASG-003","PHO BO-GA","PCS","WASTE","JADI","PHO BO-GA / PHO SOUP",1,"PHO SOUP"],["PBB-DSR-DSRT-003","SAM BO LUONG","PCS","WASTE","JADI","SAM BO LUONG / DESSERT",1,"DESSERT"],["PBB-DRK-DBTL-006","THAI GREEN MILK TEA","PCS","WASTE","JADI","THAI GREEN MILK TEA / DRINKS",1,"DRINKS"],["PBB-APT-FGRD-001","DUI GA NUONG MAT ONG DISC","PCS","WASTE","JADI","DUI GA NUONG MAT ONG / DUI GA NUONG MAT ONG DISC / APPETIZER DISC",1,"APPETIZER DISC"],["PBB-BMI-BMIB-010","BANH MI BUTTER SUGAR","PCS","WASTE","JADI","BANH MI BUTTER SUGAR / BANH MI BUTTER SUGAR DISC / BANH MI",1,"BANH MI"],["PBB-PHS-PHST-006","PHO SA TE VEGAN","PCS","WASTE","JADI","PHO SA TE VEGAN / PHO SOUP",1,"PHO SOUP"],["PBB-PHS-PHSM-004","KIDS PHO MOC VIEN","PCS","WASTE","JADI","KIDS PHO MOC VIEN / PHO SOUP",1,"PHO SOUP"],["PBB-DRK-DBTL-005","ROSELLA TEA","PCS","WASTE","JADI","ROSELLA TEA / DRINKS",1,"DRINKS"],["PBB-RCE-CMCN-001","COM CHIEN THAP CAM","PCS","WASTE","JADI","COM CHIEN THAP CAM / RICE",1,"RICE"],["PBB-DSR-DSRT-001","CHE KHOAI DEO","PCS","WASTE","JADI","CHE KHOAI DEO / DESSERT",1,"DESSERT"],["PBB-BSL-SBUN-001","BUN BO LEMONGRASS","PCS","WASTE","JADI","BUN BO LEMONGRASS / BUN SALAD",1,"BUN SALAD"],["PBB-DSR-DSRT-005","FLAN CAKE","PCS","WASTE","JADI","FLAN CAKE / FLAN CAKE - FREE / DESSERT",1,"DESSERT"],["PBB-APT-FGRG-015","CANH GA BACH HOA DISC","PCS","WASTE","JADI","CANH GA BACH HOA / CANH GA BACH HOA DISC / APPETIZER DISC",1,"APPETIZER DISC"],["PBB-PHS-PHST-004","PHO SA TE TOM VIEN","PCS","WASTE","JADI","PHO SA TE TOM VIEN / PHO SOUP",1,"PHO SOUP"],["PBB-RCE-CMTM-001","COM TAM BO LEMONGRASS (NASI PUTIH)","PCS","WASTE","JADI","COM TAM BO LEMONGRASS (NASI PUTIH) / RICE",1,"RICE"],["PBB-PHS-PHST-005","PHO SA TE GA","PCS","WASTE","JADI","PHO SA TE GA / PHO SOUP",1,"PHO SOUP"],["PBB-RCE-CMTM-011","COM TAM DUI GA NUONG MAT ONG (NASI PUTIH)","PCS","WASTE","JADI","COM TAM DUI GA NUONG MAT ONG (NASI PUTIH) / RICE",1,"RICE"],["PBB-EXF-EBEF-004","GAN BO (URAT SAPI)","PCS","WASTE","JADI","GAN BO (URAT SAPI) / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-APT-FGRG-011","CHA HUE CA CHIEN DISC","PCS","WASTE","JADI","CHA HUE CA CHIEN / CHA HUE CA CHIEN DISC / APPETIZER DISC",1,"APPETIZER DISC"],["PBB-RCE-CMCN-003","COM CHIEN HAI SAN","PCS","WASTE","JADI","COM CHIEN HAI SAN / RICE",1,"RICE"],["PBB-RCE-CMTM-002","COM TAM BO LEMONGRASS (NASI KUNING)","PCS","WASTE","JADI","COM TAM BO LEMONGRASS (NASI KUNING) / RICE",1,"RICE"],["PBB-DSR-DSRT-004","CHE BA MAU","PCS","WASTE","JADI","CHE BA MAU / DESSERT",1,"DESSERT"],["PBB-DRK-DSDR-002","COCA - COLA","PCS","WASTE","JADI","COCA - COLA / DRINKS",1,"DRINKS"],["PBB-COF-CVIE-004","CA PHE SUA DA (ICED DRIP CONDENSED MILK)","PCS","WASTE","JADI","CA PHE SUA DA (ICED DRIP CONDENSED MILK) / COFFEE",1,"COFFEE"],["PBB-RCE-CMTM-006","COM TAM GA NUONG (NASI KUNING)","PCS","WASTE","JADI","COM TAM GA NUONG (NASI KUNING) / RICE",1,"RICE"],["PBB-EXF-EBEF-003","BO CHIN (DAGING SAPI MATANG)","PCS","WASTE","JADI","BO CHIN (DAGING SAPI MATANG) / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-RCE-CMCN-004","COM CHIEN VEGAN","PCS","WASTE","JADI","COM CHIEN VEGAN / RICE",1,"RICE"],["PBB-EXF-ECHI-001","MOC VIEN (BAKSO AYAM)","PCS","WASTE","JADI","MOC VIEN (BAKSO AYAM) / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-APT-FGRG-010","CHA HUE GA CHIEN","PCS","WASTE","JADI","CHA HUE GA CHIEN / CHA HUE GA CHIEN DISC / APPETIZER",1,"APPETIZER"],["PBB-BSL-SBUN-002","BUN BO NUONG PATTY","PCS","WASTE","JADI","BUN BO NUONG PATTY / BUN SALAD",1,"BUN SALAD"],["PBB-EXF-EBRO-001","KUAH KALDU SAPI 200 ML","PCS","WASTE","JADI","KUAH KALDU SAPI 200 ML / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-RCE-CMTM-003","COM TAM BO NUONG PATTY (NASI PUTIH)","PCS","WASTE","JADI","COM TAM BO NUONG PATTY (NASI PUTIH) / RICE",1,"RICE"],["PBB-EXF-EOTH-002","EX TELUR CEPLOK","PCS","WASTE","JADI","EX TELUR CEPLOK / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-APT-SGOI-001","GOI DU DU XOAI TOM","PCS","WASTE","JADI","GOI DU DU XOAI TOM / APPETIZER",1,"APPETIZER"],["PBB-DSR-DSRT-006","MATCHA GREEN TEA FLAN","PCS","WASTE","JADI","MATCHA GREEN TEA FLAN / DESSERT",1,"DESSERT"],["PBB-BSL-SBUN-007","BUN CHA GIO","PCS","WASTE","JADI","BUN CHA GIO / BUN SALAD",1,"BUN SALAD"],["PBB-APT-SGOI-002","GOI DU DU XOAI GA","PCS","WASTE","JADI","GOI DU DU XOAI GA / APPETIZER",1,"APPETIZER"],["PBB-APT-SROL-002","BANH PHO CUON GA","PCS","WASTE","JADI","BANH PHO CUON GA / APPETIZER",1,"APPETIZER"],["PBB-PHS-PHSM-003","KIDS PHO GA","PCS","WASTE","JADI","KIDS PHO GA / PHO SOUP",1,"PHO SOUP"],["PBB-RCE-CMTM-012","COM TAM DUI GA NUONG MAT ONG (NASI KUNING)","PCS","WASTE","JADI","COM TAM DUI GA NUONG MAT ONG (NASI KUNING) / RICE",1,"RICE"],["PBB-BSL-SBUN-009","VEGAN BUN","PCS","WASTE","JADI","VEGAN BUN / BUN SALAD",1,"BUN SALAD"],["PBB-BMI-BMIB-008","BANH MI CHA BONG GA","PCS","WASTE","JADI","BANH MI CHA BONG GA / BANH MI",1,"BANH MI"],["PBB-DSR-DSRT-007","FLAN MILK TEA","PCS","WASTE","JADI","FLAN MILK TEA / DESSERT",1,"DESSERT"],["PBB-PHD-PHTR-001","PHO TRON DUI GA NUONG MAT ONG","PCS","WASTE","JADI","PHO TRON DUI GA NUONG MAT ONG / PHO DRY",1,"PHO DRY"],["PBB-EXF-ERIC-002","EX COM VANG","PCS","WASTE","JADI","EX COM VANG / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-PHD-PHTR-002","PHO TRON BO","PCS","WASTE","JADI","PHO TRON BO / PHO DRY",1,"PHO DRY"],["PBB-APT-SROL-001","BANH PHO CUON BO","PCS","WASTE","JADI","BANH PHO CUON BO / BANH PHO CUON BO DISC / APPETIZER",1,"APPETIZER"],["PBB-EXF-EVEG-001","MUSHROOM & TOFU","PCS","WASTE","JADI","MUSHROOM & TOFU / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-EXF-EOTH-004","TELUR KUAH","PCS","WASTE","JADI","TELUR KUAH / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-BSL-SBUN-005","BUN GA LUI MUOI OT","PCS","WASTE","JADI","BUN GA LUI MUOI OT / BUN SALAD",1,"BUN SALAD"],["PBB-RCE-CMCN-002","COM CHIEN CHA BONG GA","PCS","WASTE","JADI","COM CHIEN CHA BONG GA / RICE",1,"RICE"],["PBB-DSR-DSRT-008","GRANDMAS'S SWEET TOFU","PCS","WASTE","JADI","GRANDMAS'S SWEET TOFU / DESSERT",1,"DESSERT"],["PBB-COF-CVIE-002","CA PHE DEN DA (ICED DRIP BLACK COFFE)","PCS","WASTE","JADI","CA PHE DEN DA (ICED DRIP BLACK COFFE) / COFFEE",1,"COFFEE"],["PBB-RCE-CMTM-009","COM TAM GA LUI MUOI OT (NASI PUTIH)","PCS","WASTE","JADI","COM TAM GA LUI MUOI OT (NASI PUTIH) / RICE",1,"RICE"],["PBB-EXF-ECHI-002","GA PHO (DAGING AYAM)","PCS","WASTE","JADI","GA PHO (DAGING AYAM) / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-BMI-BMIB-005","BANH MI GA LUI MUOI OT","PCS","WASTE","JADI","BANH MI GA LUI MUOI OT / BANH MI",1,"BANH MI"],["PBB-BMI-BMIB-007","BANH MI VEGAN","PCS","WASTE","JADI","BANH MI VEGAN / BANH MI",1,"BANH MI"],["PBB-COF-CVIE-003","CA PHE SUA NONG (HOT DRIP CONDENSED MILK)","PCS","WASTE","JADI","CA PHE SUA NONG (HOT DRIP CONDENSED MILK) / COFFEE",1,"COFFEE"],["PBB-EXF-EFIS-001","CA VIEN (BAKSO IKAN)","PCS","WASTE","JADI","CA VIEN (BAKSO IKAN) / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-DSR-DSRT-002","CHE KHOAI MON","PCS","WASTE","JADI","CHE KHOAI MON / DESSERT",1,"DESSERT"],["PBB-PHD-PHTR-003","PHO TRON VEGAN","PCS","WASTE","JADI","PHO TRON VEGAN / PHO DRY",1,"PHO DRY"],["PBB-COF-CVIE-001","CA PHE DEN NONG (HOT DRIP BLACK COFFE)","PCS","WASTE","JADI","CA PHE DEN NONG (HOT DRIP BLACK COFFE) / COFFEE",1,"COFFEE"],["PBB-RCE-CMTM-004","COM TAM BO NUONG PATTY (NASI KUNING)","PCS","WASTE","JADI","COM TAM BO NUONG PATTY (NASI KUNING) / RICE",1,"RICE"],["PBB-BMI-BMIB-004","BANH MI NEM NUONG","PCS","WASTE","JADI","BANH MI NEM NUONG / BANH MI",1,"BANH MI"],["PBB-EXF-EOTH-001","EX BANH MI PLAIN","PCS","WASTE","JADI","EX BANH MI PLAIN / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-BSL-SBUN-010","BUN BO QUAN SA","PCS","WASTE","JADI","BUN BO QUAN SA / BUN SALAD",1,"BUN SALAD"],["PBB-BSL-SBUN-008","BUN CHA GIO VEGAN","PCS","WASTE","JADI","BUN CHA GIO VEGAN / BUN SALAD",1,"BUN SALAD"],["PBB-RCE-CMTM-013","COM TAM DAU HU CHIEN (NASI PUTIH)","PCS","WASTE","JADI","COM TAM DAU HU CHIEN (NASI PUTIH) / RICE",1,"RICE"],["PBB-APT-SGOI-003","GOI DU DU XOAI VEGAN","PCS","WASTE","JADI","GOI DU DU XOAI VEGAN / APPETIZER",1,"APPETIZER"],["PBB-EXF-EBRO-002","KUAH KALDU SAPI 400 ML","PCS","WASTE","JADI","KUAH KALDU SAPI 400 ML / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-EXF-ESHR-001","TOM VIEN (BAKSO UDANG)","PCS","WASTE","JADI","TOM VIEN (BAKSO UDANG) / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-BSL-SBUN-004","BUN NEM NUONG","PCS","WASTE","JADI","BUN NEM NUONG / BUN SALAD",1,"BUN SALAD"],["PBB-RCE-CMTM-014","COM TAM DAU HU CHIEN (NASI KUNING)","PCS","WASTE","JADI","COM TAM DAU HU CHIEN (NASI KUNING) / RICE",1,"RICE"],["PBB-EXF-ENOD-001","EX BUN","PCS","WASTE","JADI","EX BUN / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-EXF-ECHI-007","EX CHA TRUNG","PCS","WASTE","JADI","EX CHA TRUNG / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-EXF-ESAU-001","EX NUOC MAM SERVICE","PCS","WASTE","JADI","EX NUOC MAM SERVICE / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-BSL-SBUN-006","BUN BO LA LOT","PCS","WASTE","JADI","BUN BO LA LOT / BUN SALAD",1,"BUN SALAD"],["PBB-EXF-ECHI-006","EX CHA CHIEN","PCS","WASTE","JADI","EX CHA CHIEN / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-TEA-TFRU-001","LYCHEE TEA","PCS","WASTE","JADI","LYCHEE TEA / TEA",1,"TEA"],["PBB-EXF-ECHI-003","SUP BAKSO AYAM ISI TELUR","PCS","WASTE","JADI","SUP BAKSO AYAM ISI TELUR / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-EXF-ECHI-005","SUP PANGSIT GORENG","PCS","WASTE","JADI","SUP PANGSIT GORENG / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-BMI-BMIB-006","BANH MI THIT NGUOI","PCS","WASTE","JADI","BANH MI THIT NGUOI / BANH MI",1,"BANH MI"],["PBB-RCE-CMTM-008","COM TAM NEM NUONG (NASI KUNING)","PCS","WASTE","JADI","COM TAM NEM NUONG (NASI KUNING) / RICE",1,"RICE"],["PBB-EXF-EOTH-005","EX PATE","PCS","WASTE","JADI","EX PATE / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-EXF-ESEA-001","HAI SAN (SEAFOOD)","PCS","WASTE","JADI","HAI SAN (SEAFOOD) / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-RCE-CMTM-010","COM TAM GA LUI MUOI OT (NASI KUNING)","PCS","WASTE","JADI","COM TAM GA LUI MUOI OT (NASI KUNING) / RICE",1,"RICE"],["PBB-RCE-CMTM-007","COM TAM NEM NUONG (NASI PUTIH)","PCS","WASTE","JADI","COM TAM NEM NUONG (NASI PUTIH) / RICE",1,"RICE"],["PBB-EXF-EOTH-006","EX MAYONISE","PCS","WASTE","JADI","EX MAYONISE / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-EXF-EOTH-007","EX PICKLE","PCS","WASTE","JADI","EX PICKLE / EXTRA FOOD",1,"EXTRA FOOD"],["PBB-COF-CVIE-006","BAC SIU DA","PCS","WASTE","JADI","BAC SIU DA / BAR DRINK",1,"BAR DRINK"],["PBB-COF-CVIE-005","BAC SIU NONG","PCS","WASTE","JADI","BAC SIU NONG / BAR DRINK",1,"BAR DRINK"],["PBB-BMI-BMIB-011","BANH MI BO LA LOT","PCS","WASTE","JADI","BANH MI BO LA LOT / BANH MI",1,"BANH MI"],["PBB-BMI-BMIB-012","BANH MI BO NUONG","PCS","WASTE","JADI","BANH MI BO NUONG / BANH MI",1,"BANH MI"],["PBB-EXF-EBRO-004","BEEF BROTH (100 ML)","PCS","WASTE","JADI","BEEF BROTH (100 ML) / PHO",1,"PHO"],["PBB-TEA-TVIE-011","BLACK TEA COLD","PCS","WASTE","JADI","BLACK TEA COLD / BAR DRINK",1,"BAR DRINK"],["PBB-TEA-TVIE-012","BLACK TEA HOT","PCS","WASTE","JADI","BLACK TEA HOT / BAR DRINK",1,"BAR DRINK"],["PBB-EXF-EBEF-007","BO NUONG","PCS","WASTE","JADI","BO NUONG / BANH MI",1,"BANH MI"],["PBB-EXF-EBEF-008","BO WAGYU","PCS","WASTE","JADI","BO WAGYU / PHO",1,"PHO"],["PBB-BSL-SBUN-011","BUN BO XAO GA NUONG SPECIAL","PCS","WASTE","JADI","BUN BO XAO GA NUONG SPECIAL / ROLL",1,"ROLL"],["PBB-BSL-SBUN-012","BUN COMBO","PCS","WASTE","JADI","BUN COMBO / ROLL",1,"ROLL"],["PBB-DRK-DSDR-003","COCA - COLA ZERO","PCS","WASTE","JADI","COCA - COLA ZERO / BAR DRINK",1,"BAR DRINK"],["PBB-RCE-CMTM-021","COM BO NUONG MEALBOX (NASI KUNING)","PCS","WASTE","JADI","COM BO NUONG MEALBOX (NASI KUNING) / BANH MI",1,"BANH MI"],["PBB-RCE-CMTM-020","COM BO NUONG MEALBOX (NASI PUTIH)","PCS","WASTE","JADI","COM BO NUONG MEALBOX (NASI PUTIH) / BANH MI",1,"BANH MI"],["PBB-RCE-CMGA-011","COM DUI GA CHIEN BO (NASI KUNING)","PCS","WASTE","JADI","COM DUI GA CHIEN BO (NASI KUNING) / BANH MI",1,"BANH MI"],["PBB-RCE-CMGA-003","COM DUI GA CHIEN BO (NASI PUTIH)","PCS","WASTE","JADI","COM DUI GA CHIEN BO (NASI PUTIH) / BANH MI",1,"BANH MI"],["PBB-RCE-CMGA-010","COM DUI GA MAM TOI (NASI KUNING)","PCS","WASTE","JADI","COM DUI GA MAM TOI (NASI KUNING) / BANH MI",1,"BANH MI"],["PBB-RCE-CMGA-002","COM DUI GA MAM TOI (NASI PUTIH)","PCS","WASTE","JADI","COM DUI GA MAM TOI (NASI PUTIH) / BANH MI",1,"BANH MI"],["PBB-RCE-CMGA-009","COM GA NUONG (NASI KUNING)","PCS","WASTE","JADI","COM GA NUONG (NASI KUNING) / BANH MI",1,"BANH MI"],["PBB-RCE-CMGA-001","COM GA NUONG (NASI PUTIH)","PCS","WASTE","JADI","COM GA NUONG (NASI PUTIH) / BANH MI",1,"BANH MI"],["PBB-RCE-CMGA-019","COM GA NUONG MEALBOX (NASI KUNING)","PCS","WASTE","JADI","COM GA NUONG MEALBOX (NASI KUNING) / BANH MI",1,"BANH MI"],["PBB-RCE-CMGA-018","COM GA NUONG MEALBOX (NASI PUTIH)","PCS","WASTE","JADI","COM GA NUONG MEALBOX (NASI PUTIH) / BANH MI",1,"BANH MI"],["PBB-RCE-CMTM-030","COM TAM BO QUAN SA GA NUONG SPECIAL (NASI KUNING)","PCS","WASTE","JADI","COM TAM BO QUAN SA GA NUONG SPECIAL (NASI KUNING) / BANH MI",1,"BANH MI"],["PBB-RCE-CMTM-017","COM TAM BO QUAN SA GA NUONG SPECIAL (NASI PUTIH)","PCS","WASTE","JADI","COM TAM BO QUAN SA GA NUONG SPECIAL (NASI PUTIH) / BANH MI",1,"BANH MI"],["PBB-APT-FGRG-031","DUI GA CHIEN BO TOI","PCS","WASTE","JADI","DUI GA CHIEN BO TOI / GORENGAN",1,"GORENGAN"],["PBB-APT-FGRG-019","DUI GA CHIEN GION","PCS","WASTE","JADI","DUI GA CHIEN GION / GORENGAN",1,"GORENGAN"],["PBB-APT-FGRG-020","DUI GA CHIEN MAM TOI","PCS","WASTE","JADI","DUI GA CHIEN MAM TOI / GORENGAN",1,"GORENGAN"],["PBB-APT-FGRG-021","DUI GA CHIEN MUOI OT","PCS","WASTE","JADI","DUI GA CHIEN MUOI OT / GORENGAN",1,"GORENGAN"],["PBB-EXF-EBEF-005","EX BO LEMONGRASS","PCS","WASTE","JADI","EX BO LEMONGRASS / BANH MI",1,"BANH MI"],["PBB-EXF-EBEF-006","EX GIO BO","PCS","WASTE","JADI","EX GIO BO / BANH MI",1,"BANH MI"],["PBB-EXF-ECHI-008","GA KAMPUNG","PCS","WASTE","JADI","GA KAMPUNG / PHO",1,"PHO"],["PBB-TEA-TREF-006","KUMQUAT TEA REFILL","PCS","WASTE","JADI","KUMQUAT TEA REFILL / BAR DRINK",1,"BAR DRINK"],["PBB-TEA-TREF-002","LIME LEMONGRASS TEA REFILL","PCS","WASTE","JADI","LIME LEMONGRASS TEA REFILL / BAR DRINK",1,"BAR DRINK"],["PBB-TEA-TVIE-010","LOTUS TEA COLD","PCS","WASTE","JADI","LOTUS TEA COLD / BAR DRINK",1,"BAR DRINK"],["PBB-TEA-TVIE-009","LOTUS TEA HOT","PCS","WASTE","JADI","LOTUS TEA HOT / BAR DRINK",1,"BAR DRINK"],["PBB-TEA-TREF-003","PANDAN GINGER TEA REFILL","PCS","WASTE","JADI","PANDAN GINGER TEA REFILL / BAR DRINK",1,"BAR DRINK"],["PBB-PHS-PASG-048","PHO BA BA PREMIUM","PCS","WASTE","JADI","PHO BA BA PREMIUM / PHO",1,"PHO"],["PBB-PHS-PASG-012","PHO BO CHIN - BO VIEN","PCS","WASTE","JADI","PHO BO CHIN - BO VIEN / PHO",1,"PHO"],["PBB-PHS-PASG-016","PHO BO KHO","PCS","WASTE","JADI","PHO BO KHO / PHO",1,"PHO"],["PBB-PHS-PASG-011","PHO BO TAI - BO VIEN","PCS","WASTE","JADI","PHO BO TAI - BO VIEN / PHO",1,"PHO"],["PBB-PHS-PASG-049","PHO BO TAI - CHIN","PCS","WASTE","JADI","PHO BO TAI - CHIN / PHO",1,"PHO"],["PBB-PHS-PASG-019","PHO BO WAGYU","PCS","WASTE","JADI","PHO BO WAGYU / PHO",1,"PHO"],["PBB-PHS-PASG-031","PHO BO WAGYU & CHICKEN KAMPUNG","PCS","WASTE","JADI","PHO BO WAGYU & CHICKEN KAMPUNG / PHO",1,"PHO"],["PBB-PHS-PASG-029","PHO CHICKEN KAMPUNG","PCS","WASTE","JADI","PHO CHICKEN KAMPUNG / PHO",1,"PHO"],["PBB-PHS-PASG-015","PHO DUI GA","PCS","WASTE","JADI","PHO DUI GA / PHO",1,"PHO"],["PBB-PHS-PASG-013","PHO MOC GA","PCS","WASTE","JADI","PHO MOC GA / PHO",1,"PHO"],["PBB-TEA-TREF-007","ROSELA TEA REFILL","PCS","WASTE","JADI","ROSELA TEA REFILL / BAR DRINK",1,"BAR DRINK"],["PBB-PHS-PHSM-021","SMALL PHO BO CHIN","PCS","WASTE","JADI","SMALL PHO BO CHIN / PHO",1,"PHO"],["PBB-PHS-PHSM-020","SMALL PHO BO TAI","PCS","WASTE","JADI","SMALL PHO BO TAI / PHO",1,"PHO"],["PBB-PHS-PHSM-023","SMALL PHO BO VIEN","PCS","WASTE","JADI","SMALL PHO BO VIEN / PHO",1,"PHO"],["PBB-PHS-PHSM-022","SMALL PHO MOC GA","PCS","WASTE","JADI","SMALL PHO MOC GA / PHO",1,"PHO"],["PBB-TEA-TVIE-004","TAC TUOI","PCS","WASTE","JADI","TAC TUOI / BAR DRINK",1,"BAR DRINK"],["PBB-TEA-TREF-001","TEA REFILL","PCS","WASTE","JADI","TEA REFILL / BAR DRINK",1,"BAR DRINK"],["PBB-TEA-TVIE-006","TRA CHANH BAC HA","PCS","WASTE","JADI","TRA CHANH BAC HA / BAR DRINK",1,"BAR DRINK"],["PBB-TEA-TVIE-005","TRA CHANH SA","PCS","WASTE","JADI","TRA CHANH SA / BAR DRINK",1,"BAR DRINK"],["PBB-TEA-TVIE-001","TRA HIBISCUS DAO","PCS","WASTE","JADI","TRA HIBISCUS DAO / BAR DRINK",1,"BAR DRINK"],["PBB-TEA-TVIE-003","TRA TAC","PCS","WASTE","JADI","TRA TAC / BAR DRINK",1,"BAR DRINK"],["PBB-TEA-TVIE-002","TRA VAI","PCS","WASTE","JADI","TRA VAI / BAR DRINK",1,"BAR DRINK"],["PBB-TEA-TREF-004","VIETNAM ICED LEMON TEA REFILL","PCS","WASTE","JADI","VIETNAM ICED LEMON TEA REFILL / BAR DRINK",1,"BAR DRINK"]]};
+function toItem(r){ return {code:r[0],name:r[1],uom:r[2],category:r[3],grup:r[4],
+  desc:r[5],pack:r[6],extra:r[7]}; }
+var ITEMS = CATALOG.waste.map(toItem);
+var SISA = CATALOG.sisa.map(toItem);
+var FRESH = CATALOG.fresh.map(toItem);
+var MENU = CATALOG.menu.map(toItem);
+var TUJUAN_TXT = {TRIMMINGAN:"Trimmingan nasi goreng",KE_PHO:"Ke pho",
+  WASTE:"Waste · tanpa video buang (versi WH)",JUAL_BESOK:"Dijual lagi besok",
+  BELUM:"Tujuan belum ditetapkan owner"};
+var REASONS = [
+  {code:"TRIMMING",label:"Sortiran",hint:"kulit, biji, akar, bonggol, layu"},
+  {code:"EXPIRED",label:"Expired",hint:"lewat tanggal"},
+  {code:"SISA_PREP",label:"Sisa prepare",hint:"tidak bisa jadi trimingan"},
+  {code:"RUSAK_MUTU",label:"Basi / bau / asam / busuk",hint:"berlendir, berubah warna"},
+  {code:"SALAH_MASAK",label:"Gosong",hint:"over cook, gagal masak"},
+  {code:"JATUH",label:"Jatuh",hint:"jatuh, pecah, tumpah"},
+  {code:"TEST_FOOD",label:"Test food",hint:"cicip / uji resep / training"},
+  {code:"ISI_KURANG_CK",label:"Isi pack kurang (CK)",hint:"bukan salah outlet",fault:"CK"},
+  {code:"KOMPLAIN",label:"Komplain / kontaminasi",hint:"rambut, lalat, plastik, komplain tamu"}
 ];
-var state = {
-  photo: null, stream: null, unit: "pcs", kategori: "Fresh",
-  records: load(LS_RECORDS, []), items: load(LS_ITEMS, null), modalCb: null,
-  cameraFallback: false
+var GRUP = [["SAYUR","Sayur","sayur, herb, buah"],["PROTEIN","Frozen / protein","daging, ayam, seafood"],
+            ["JADI","Menu jadi","kode menu Quinos"],["LAIN","Lainnya","saus, bumbu, kering, OSI"]];
+var SINONIM = {
+  urat:["tendon"],cabe:["cabai"],lombok:["cabai"],bombai:["bombay"],
+  kemangi:["rau que"],selada:["selada","lettuce"],ketimun:["timun"],
+  nipis:["nipis","lime"],limau:["nipis","lime"],serai:["sereh"],tauge:["toge"],taoge:["toge"],
+  telor:["telur"],baso:["bakso"],pentol:["bakso"],sotong:["cumi"],sapi:["sapi"," bo "],daging:["daging","sapi"],
+  sayap:["canh ga","sayap"],ceker:["chan ga"],ayam:["ayam"," ga "],roti:["banh mi","roti"],lumpia:["cha gio","lumpia"],
+  tahu:["tofu"],pisang:["pisang","chuoi"],bihun:["bun tuoi","banh hoi"],mie:["mie","kwetiaw","kwetiau"],kwetiau:["kwetiaw"],
+  nasi:["nasi"," com "],kecap:["kecap","kicap"],kopi:["kopi","coffee","koffie"],teh:["tea"],es:["ice"],
+  saos:["sauce","saus"],saus:["sauce"],sambel:["sambal","hot sauce"],mayo:["mayonaise"],kuah:["broth"],
+  acar:["pickle"],kacang:["kacang","peanut"],wijen:["wijen","sesame"],
+  udang:["udang"," tom "],ikan:["ikan"," ca "],jeruk:["jeruk","lemon","kumquat"],
+  rib:["sapi iris"],ribeye:["sapi iris"],eye:["sapi iris"],slice:["sapi iris","slice"],
+  shortplate:["sapi iris"],short:["sapi iris"]
 };
-/* data lama/rusak tidak boleh bikin aplikasi crash saat dibuka */
-if (!Array.isArray(state.records)) state.records = [];
-state.records = state.records.filter(function(r){
-  return r && typeof r === "object" && r.nama && isFinite(+r.ts);
-}).map(function(r){
-  r.ts = +r.ts; r.qty = parseFloat(r.qty) || 0;
-  r.kode = r.kode || ""; r.catatan = r.catatan || "";
-  r.unit = r.unit === "g" ? "g" : "pcs";
-  if (["Fresh","Waste","Sisa Display"].indexOf(r.kategori) === -1) r.kategori = "Waste";
-  r.alasan = r.alasan || "Lainnya";
-  r.status = r.status === "masuk form" ? "masuk form" : "menunggu kirim";
-  if (!r.photo || String(r.photo).indexOf("data:image/") !== 0) r.photo = null;
-  if (!r.id) r.id = String(r.ts);
-  return r;
-});
-if (!Array.isArray(state.items)) state.items = null;
-if (state.items) state.items = state.items.filter(function(i){
-  return i && typeof i.nama === "string" && i.nama.trim();
-}).map(function(i){ return { nama: i.nama, kode: i.kode || "" }; });
-if (!state.items || !state.items.length) state.items = DEFAULT_ITEMS.slice();
+var LS_RECORDS="ghostWaste.records.v1", LS_ITEMS="ghostWaste.items.v1", LS_KAMUS="ghostWaste.kamus.v1";
+var FOTO_MAX_HARI=30, SISA_OPEN_MIN=21*60+45;
+function $(id){return document.getElementById(id);}
+function load(k,fb){try{var v=localStorage.getItem(k);return v?JSON.parse(v):fb;}catch(e){return fb;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}
+  catch(e){toast("Penyimpanan browser penuh. Ekspor CSV lalu hapus catatan lama.",true);return false;}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function pad(n){return (n<10?"0":"")+n;}
+function dateKey(ts){var d=new Date(ts);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function jam(ts){var d=new Date(ts);return pad(d.getHours())+":"+pad(d.getMinutes());}
+function labelTanggal(key){var p=key.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]);
+  var hari=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"][d.getDay()];
+  var bulan=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"][d.getMonth()];
+  return hari+", "+d.getDate()+" "+bulan+" "+d.getFullYear();}
+function fmtQty(n){return String(n).replace(".",",");}
+function parseQty(s){var n=parseFloat(String(s).replace(",","."));return isNaN(n)?0:n;}
+function unitLabel(u){return u==="GRAM"?"g":u==="PCS"?"pcs":String(u||"").toLowerCase();}
+var toastTimer=null;
+function toast(msg,err){var t=$("toast");t.textContent=msg;
+  t.className="toast show"+(err?" err":"");clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.className="toast";},3200);}
+var modalCb=null;
+function confirmBox(title,text,okeLabel,cb,img){
+  $("modalTitle").textContent=title;$("modalText").textContent=text;
+  $("modalOke").textContent=okeLabel||"Oke";
+  var im=$("modalImg");
+  if(img){im.src=img;im.classList.remove("hidden");}
+  else{im.classList.add("hidden");im.removeAttribute("src");}
+  modalCb=cb;$("modalWrap").classList.add("show");}
+$("modalBatal").onclick=function(){$("modalWrap").classList.remove("show");modalCb=null;};
+$("modalOke").onclick=function(){$("modalWrap").classList.remove("show");
+  var cb=modalCb;modalCb=null;if(cb)cb();};
+$("modalWrap").onclick=function(e){if(e.target===this){this.classList.remove("show");modalCb=null;}};
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){$("modalWrap").classList.remove("show");modalCb=null;}});
 
-function $(id){ return document.getElementById(id); }
-function load(k, fb){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }catch(e){ return fb; } }
-function save(k, v){
-  try{ localStorage.setItem(k, JSON.stringify(v)); return true; }
-  catch(e){ toast("Penyimpanan browser penuh. Ekspor CSV lalu hapus catatan lama.", true); return false; }
-}
-function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-function pad(n){ return (n < 10 ? "0" : "") + n; }
-function dateKey(ts){ var d = new Date(ts);
-  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
-function jam(ts){ var d = new Date(ts); return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
-function labelTanggal(key){
-  var p = key.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]);
-  var hari = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"][d.getDay()];
-  var bulan = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus",
-               "September","Oktober","November","Desember"][d.getMonth()];
-  return hari + ", " + d.getDate() + " " + bulan + " " + d.getFullYear();
-}
-function fmtQty(n){ return String(n).replace(".", ","); }
-function parseQty(s){ var n = parseFloat(String(s).replace(",", ".")); return isNaN(n) ? 0 : n; }
-var toastTimer = null;
-function toast(msg, err){
-  var t = $("toast"); t.textContent = msg;
-  t.className = "toast show" + (err ? " err" : "");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ t.className = "toast"; }, 3200);
-}
-function confirmBox(title, text, okeLabel, cb, img){
-  $("modalTitle").textContent = title;
-  $("modalText").textContent = text;
-  $("modalOke").textContent = okeLabel || "Oke";
-  var im = $("modalImg");
-  if (img){ im.src = img; im.classList.remove("hidden"); } else { im.classList.add("hidden"); im.removeAttribute("src"); }
-  state.modalCb = cb;
-  $("modalWrap").classList.add("show");
-}
-$("modalBatal").onclick = function(){ $("modalWrap").classList.remove("show"); state.modalCb = null; };
-$("modalOke").onclick = function(){
-  $("modalWrap").classList.remove("show");
-  var cb = state.modalCb; state.modalCb = null;
-  if (cb) cb();
-};
-$("modalWrap").onclick = function(e){
-  if (e.target === this){ this.classList.remove("show"); state.modalCb = null; }
-};
-document.addEventListener("keydown", function(e){
-  if (e.key === "Escape"){ $("modalWrap").classList.remove("show"); state.modalCb = null; }
-});
-
-/* ---------- foto kedaluwarsa 30 hari ---------- */
+/* ---------- state & data lama ---------- */
+var state={photo:null,stream:null,records:load(LS_RECORDS,[]),
+  manual:load(LS_ITEMS,[]),kamus:load(LS_KAMUS,[]),pilih:false,selected:{}};
+if(!Array.isArray(state.records))state.records=[];
+state.records=state.records.filter(function(r){
+  return r&&typeof r==="object"&&r.nama&&isFinite(+r.ts);}).map(function(r){
+  r.ts=+r.ts;r.qty=parseFloat(r.qty)||0;r.kode=r.kode||"";r.catatan=r.catatan||"";
+  if(!r.jenis)r.jenis=r.kategori==="Fresh"?"FRESH":r.kategori==="Sisa Display"?"SISA":"WASTE";
+  if(!r.kategori)r.kategori=r.jenis==="FRESH"?"Fresh terimingan":
+    r.jenis==="SISA"?"Sisa display":r.jenis==="MENU"?"Menu jadi":"Waste";
+  r.alasan=r.alasan||"";r.grup=r.grup||"";r.category=r.category||"";r.tujuan=r.tujuan||"";
+  r.unit=r.unit||unitLabel(r.uom)||"pcs";
+  r.status=r.status==="masuk form"?"masuk form":"menunggu kirim";
+  if(!r.cek)r.cek=r.status==="masuk form"?"sudah":"belum";
+  if(!r.photo||String(r.photo).indexOf("data:image/")!==0)r.photo=null;
+  if(!r.id)r.id=String(r.ts);
+  return r;});
+if(!Array.isArray(state.manual))state.manual=[];
+state.manual=state.manual.filter(function(i){return i&&i.nama;});
+if(!Array.isArray(state.kamus))state.kamus=[];
+function manualItems(){return state.manual.map(function(i){
+  return {code:i.kode||"",name:i.nama,uom:"PCS",category:"WASTE",grup:"LAIN",
+    desc:i.nama+" "+(i.kode||""),pack:1,extra:"manual"};});}
 function bersihkanFotoLama(){
-  var batas = Date.now() - FOTO_MAX_HARI * 86400000, berubah = false;
+  var batas=Date.now()-FOTO_MAX_HARI*86400000,berubah=false;
   state.records.forEach(function(r){
-    if (r.photo && r.ts < batas){ r.photo = null; r.photoDeleted = true; berubah = true; }
-  });
-  if (berubah) save(LS_RECORDS, state.records);
-}
-function sisaHariFoto(r){
-  var sisa = FOTO_MAX_HARI - Math.floor((Date.now() - r.ts) / 86400000);
-  return Math.max(0, sisa);
-}
+    if(r.photo&&r.ts<batas){r.photo=null;r.photoDeleted=true;berubah=true;}});
+  if(berubah)save(LS_RECORDS,state.records);}
+function sisaHariFoto(r){return Math.max(0,FOTO_MAX_HARI-Math.floor((Date.now()-r.ts)/86400000));}
+function freq(it,jenis){var n=0;state.records.forEach(function(r){
+  if(r.kode===it.code&&r.jenis===jenis)n++;});return n;}
 
-/* ---------- barang ---------- */
-function renderBarang(pilihNama){
-  var sel = $("selBarang"); sel.innerHTML = "";
-  state.items.forEach(function(it, i){
-    var o = document.createElement("option");
-    o.value = String(i);
-    o.textContent = it.nama + (it.kode ? " · " + it.kode : "");
-    sel.appendChild(o);
-  });
-  var m = document.createElement("option");
-  m.value = "__manual"; m.textContent = "+ Tambah barang manual";
-  sel.appendChild(m);
-  if (pilihNama){
-    for (var i = 0; i < state.items.length; i++)
-      if (state.items[i].nama === pilihNama){ sel.value = String(i); break; }
-  }
-  $("manualBox").classList.toggle("hidden", sel.value !== "__manual");
-}
-$("selBarang").onchange = function(){
-  $("manualBox").classList.toggle("hidden", this.value !== "__manual");
-};
-function barangTerpilih(){
-  var v = $("selBarang").value;
-  if (v === "__manual"){
-    var nama = $("manualNama").value.trim().toUpperCase();
-    var kode = $("manualKode").value.trim().toUpperCase();
-    return nama ? { nama: nama, kode: kode, manual: true } : null;
-  }
-  var it = state.items[+v];
-  return it ? { nama: it.nama, kode: it.kode || "", manual: false } : null;
-}
+/* ---------- navigasi layar ---------- */
+function show(id){
+  ["scr-cam","scr-form","scr-list","scr-cek","scr-kamus"].forEach(function(s){
+    $(s).classList.toggle("active",s===id);});
+  if(id!=="scr-cam")stopStream();
+  if(id==="scr-list")renderRiwayat();
+  if(id==="scr-cek")renderCek();
+  if(id==="scr-kamus")renderKamus();
+  updateBadges();window.scrollTo(0,0);}
+function updateBadges(){
+  $("badge").textContent=state.records.length;
+  $("cbadge").textContent=state.records.filter(function(r){return r.cek!=="sudah";}).length;
+  $("kbadge").textContent=state.kamus.length;}
+$("btn-list").onclick=function(){show("scr-list");};
+$("btn-cek").onclick=function(){show("scr-cek");};
+$("btn-kamus").onclick=function(){show("scr-kamus");};
+$("btn-list-back").onclick=function(){show("scr-cam");startCamera();};
+$("btn-cek-back").onclick=function(){show("scr-cam");startCamera();};
+$("btn-kamus-back").onclick=function(){show("scr-cam");startCamera();};
+$("btn-cek-reload").onclick=function(){renderCek();toast("Cek waste dimuat ulang.");};
 
-/* ---------- kamera & foto ---------- */
-function setPhoto(dataUrl){
-  if (!dataUrl){ toast("Foto tidak bisa diproses, coba lagi.", true); return; }
-  state.photo = dataUrl;
-  var img = $("preview");
-  img.src = dataUrl; img.classList.remove("hidden");
-  $("video").classList.add("hidden");
-  $("frameEmpty").classList.add("hidden");
-  $("badgeFoto").style.display = "block";
-  $("btnCamera").textContent = "Ambil Ulang";
-  stopStream();
-}
+/* ---------- kamera ---------- */
 function stopStream(){
-  if (state.stream){ state.stream.getTracks().forEach(function(t){ t.stop(); }); state.stream = null; }
-  var v = $("video"); if (v) v.srcObject = null;
-}
-/* sesudah kamera dimatikan (pindah layar / aplikasi diminimize) tampilan
-   dikembalikan ke foto siap atau kotak kosong, bukan video blank */
-function resetCameraUI(){
-  var adaStream = !!state.stream;
-  stopStream();
-  if (!adaStream) return;
-  $("video").classList.add("hidden");
-  if (state.photo){
-    $("preview").classList.remove("hidden");
-    $("frameEmpty").classList.add("hidden");
-    $("badgeFoto").style.display = "block";
-    $("btnCamera").textContent = "Ambil Ulang";
-  } else {
-    $("preview").classList.add("hidden");
-    $("frameEmpty").classList.remove("hidden");
-    $("badgeFoto").style.display = "none";
-    $("btnCamera").textContent = state.cameraFallback ? "Buka Kamera HP" : "Nyalakan Kamera";
-  }
-}
-document.addEventListener("visibilitychange", function(){
-  if (document.hidden) resetCameraUI();
-});
-/* Kompres sampai kecil: localStorage browser cuma sekitar 5 MB, jadi target
-   tiap foto maksimal ~120 ribu karakter data URL (sekitar 90 KB) supaya
-   puluhan catatan tetap muat tanpa overflow. */
-function kompresFoto(sumber, lebar, tinggi){
-  if (!lebar || !tinggi) return null;
-  var maks = 800, target = 120000, skala = Math.min(1, maks / Math.max(lebar, tinggi));
-  var kualitas = [0.72, 0.62, 0.52, 0.42];
-  for (var putaran = 0; putaran < 4; putaran++){
-    var c = document.createElement("canvas");
-    c.width = Math.max(1, Math.round(lebar * skala));
-    c.height = Math.max(1, Math.round(tinggi * skala));
-    var ctx = c.getContext("2d");
-    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height);
-    ctx.drawImage(sumber, 0, 0, c.width, c.height);
-    for (var i = 0; i < kualitas.length; i++){
-      var hasil = c.toDataURL("image/jpeg", kualitas[i]);
-      if (hasil.length <= target || (putaran === 3 && i === kualitas.length - 1)) return hasil;
-    }
-    skala *= 0.75;
-  }
-  return null;
-}
-$("btnCamera").onclick = function(){
-  if (state.stream){ /* jepret dari video */
-    var v = $("video");
-    if (!v.videoWidth){ toast("Kamera masih menyiapkan gambar, tunggu sebentar lalu ketuk lagi.", true); return; }
-    setPhoto(kompresFoto(v, v.videoWidth, v.videoHeight));
-    return;
-  }
-  if (state.cameraFallback){ $("fileCamera").click(); return; }
-  if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-    state.cameraFallback = true;
-    this.textContent = "Buka Kamera HP";
-    $("fileCamera").click(); return;
-  }
-  var btn = this; btn.disabled = true;
-  btn.innerHTML = '<span class="spinner"></span>Memuat\u2026';
+  if(state.stream){state.stream.getTracks().forEach(function(t){t.stop();});state.stream=null;}
+  var v=$("video");if(v){v.srcObject=null;v.classList.add("hidden");}}
+function startCamera(){
+  if(state.stream)return;
+  if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    $("cam-msg").innerHTML="Kamera browser tidak bisa dibuka di sini.<br>Ketuk <b>Kamera HP</b> di bawah.";
+    return;}
+  $("cam-msg").textContent="Menyalakan kamera…";
   navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 } }, audio: false })
-    .then(function(stream){
-      state.stream = stream;
-      var v = $("video"); v.srcObject = stream;
-      var p = v.play(); if (p && p.catch) p.catch(function(){});
-      v.classList.remove("hidden");
-      $("preview").classList.add("hidden");
-      $("frameEmpty").classList.add("hidden");
-      $("badgeFoto").style.display = "none";
-      btn.textContent = "\uD83D\uDCF8 Ambil Foto";
-    })
+      video:{facingMode:{ideal:"environment"},width:{ideal:1280}},audio:false})
+    .then(function(stream){state.stream=stream;var v=$("video");v.srcObject=stream;
+      var p=v.play();if(p&&p.catch)p.catch(function(){});
+      v.classList.remove("hidden");$("cam-msg").textContent="";})
     .catch(function(){
-      /* Klik file input dari sini bisa terblokir browser (bukan ketukan
-         langsung), jadi tombol diubah dan pengguna mengetuk sekali lagi. */
-      state.cameraFallback = true;
-      btn.textContent = "Buka Kamera HP";
-      toast("Kamera browser tidak bisa dibuka. Ketuk Buka Kamera HP.", true);
-    })
-    .then(function(){ btn.disabled = false; }, function(){ btn.disabled = false; });
-};
-$("btnGallery").onclick = function(){ $("fileGallery").click(); };
-function dariFile(input){
-  var f = input.files && input.files[0]; input.value = "";
-  if (!f) return;
-  if (f.type && f.type.indexOf("image/") !== 0){ toast("File itu bukan foto.", true); return; }
-  function lewatImg(){
-    var url = URL.createObjectURL(f), img = new Image();
-    img.onload = function(){
-      setPhoto(kompresFoto(img, img.naturalWidth, img.naturalHeight));
-      URL.revokeObjectURL(url);
-    };
-    img.onerror = function(){ URL.revokeObjectURL(url); toast("Foto tidak bisa dibaca.", true); };
-    img.src = url;
-  }
-  if (window.createImageBitmap){
-    /* imageOrientation from-image: foto galeri tidak miring/terbalik */
-    createImageBitmap(f, { imageOrientation: "from-image" }).then(function(bmp){
-      setPhoto(kompresFoto(bmp, bmp.width, bmp.height));
-      if (bmp.close) bmp.close();
+      $("cam-msg").innerHTML="Kamera browser tidak bisa dibuka.<br>Ketuk <b>Kamera HP</b> di bawah.";});}
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden)stopStream();});
+function kompresFoto(sumber,lebar,tinggi){
+  if(!lebar||!tinggi)return null;
+  var maks=800,target=120000,skala=Math.min(1,maks/Math.max(lebar,tinggi));
+  var kualitas=[0.72,0.62,0.52,0.42];
+  for(var putaran=0;putaran<4;putaran++){
+    var c=document.createElement("canvas");
+    c.width=Math.max(1,Math.round(lebar*skala));
+    c.height=Math.max(1,Math.round(tinggi*skala));
+    var ctx=c.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,c.width,c.height);
+    ctx.drawImage(sumber,0,0,c.width,c.height);
+    for(var i=0;i<kualitas.length;i++){
+      var hasil=c.toDataURL("image/jpeg",kualitas[i]);
+      if(hasil.length<=target||(putaran===3&&i===kualitas.length-1))return hasil;}
+    skala*=0.75;}
+  return null;}
+function setPhoto(dataUrl){
+  if(!dataUrl){toast("Foto tidak bisa diproses, coba lagi.",true);return;}
+  state.photo=dataUrl;$("preview").src=dataUrl;stopStream();resetForm();show("scr-form");}
+$("btn-shoot").onclick=function(){
+  if(state.stream){var v=$("video");
+    if(!v.videoWidth){toast("Kamera masih menyiapkan gambar, tunggu sebentar lalu jepret lagi.",true);return;}
+    setPhoto(kompresFoto(v,v.videoWidth,v.videoHeight));return;}
+  startCamera();
+  toast("Menyalakan kamera… kalau tidak bisa, ketuk Kamera HP.",true);};
+$("file-input").onchange=function(){
+  var f=this.files&&this.files[0];this.value="";if(!f)return;
+  if(f.type&&f.type.indexOf("image/")!==0){toast("File itu bukan foto.",true);return;}
+  function lewatImg(){var url=URL.createObjectURL(f),img=new Image();
+    img.onload=function(){setPhoto(kompresFoto(img,img.naturalWidth,img.naturalHeight));
+      URL.revokeObjectURL(url);};
+    img.onerror=function(){URL.revokeObjectURL(url);toast("Foto tidak bisa dibaca.",true);};
+    img.src=url;}
+  if(window.createImageBitmap){
+    createImageBitmap(f,{imageOrientation:"from-image"}).then(function(bmp){
+      setPhoto(kompresFoto(bmp,bmp.width,bmp.height));if(bmp.close)bmp.close();
     }).catch(lewatImg);
-  } else lewatImg();
-}
-$("fileCamera").onchange = function(){ dariFile(this); };
-$("fileGallery").onchange = function(){ dariFile(this); };
+  }else lewatImg();};
+$("btn-back").onclick=function(){state.photo=null;show("scr-cam");startCamera();};
 
-/* ---------- qty, satuan, kategori ---------- */
-$("qtyMinus").onclick = function(){
-  var n = parseQty($("qty").value) - 1; $("qty").value = fmtQty(Math.max(0, n));
-};
-$("qtyPlus").onclick = function(){
-  $("qty").value = fmtQty(parseQty($("qty").value) + 1);
-};
-$("qty").onchange = function(){
-  var n = parseQty(this.value);
-  this.value = fmtQty(Math.max(0, n));
-};
-$("segUnit").onclick = function(e){
-  var b = e.target.closest("button"); if (!b) return;
-  state.unit = b.dataset.unit;
-  Array.prototype.forEach.call(this.children, function(x){
-    x.className = x === b ? "on-unit" : ""; });
-};
-$("segKategori").onclick = function(e){
-  var b = e.target.closest("button"); if (!b) return;
-  state.kategori = b.dataset.kat;
-  var kelas = { "Fresh": "on-fresh", "Waste": "on-waste", "Sisa Display": "on-display" };
-  Array.prototype.forEach.call(this.children, function(x){
-    x.className = x === b ? kelas[state.kategori] : ""; });
-};
-
-/* ---------- simpan ---------- */
-$("btnSave").onclick = function(){
-  var barang = barangTerpilih(), qty = parseQty($("qty").value);
-  if (!state.photo){
-    toast(state.stream ? "Ketuk Ambil Foto dulu, baru Simpan Waste." : "Ambil foto waste dulu.", true);
-    return;
-  }
-  if (!barang){ toast("Isi nama barang dulu.", true); return; }
-  if (qty <= 0){ toast("Jumlah wajib lebih dari 0.", true); return; }
-  var alasan = $("selAlasan").value, catatan = $("catatan").value.trim();
+/* ---------- form Catat waste ---------- */
+var cur=null;
+function nowMinutes(){
+  var q=/[?&]jam=([^&]+)/.exec(location.search);
+  if(q&&q[1]!=="off"){var m=/^(\d{1,2}):(\d{2})$/.exec(decodeURIComponent(q[1]));
+    if(m)return (+m[1])*60+(+m[2]);}
+  var d=new Date();return d.getHours()*60+d.getMinutes();}
+function sisaOpen(){return nowMinutes()>=SISA_OPEN_MIN;}
+function resetForm(){
+  cur={jenis:"WASTE",grup:null,item:null,reason:null};
+  $("item-search").value="";$("item-search").classList.remove("ok");
+  $("item-chosen").textContent="";$("qty").value="";$("catatan").value="";
+  $("pack-exp").value="";$("pack-act").value="";
+  renderJenis();renderReasons();updatePackBox();validate();}
+function isSisa(){return cur&&(cur.jenis==="SISA"||cur.jenis==="FRESH");}
+function ej(){return cur&&cur.jenis==="WASTE"&&cur.grup==="JADI"?"MENU":cur?cur.jenis:"WASTE";}
+function listBarang(){
+  if(!cur)return ITEMS;
+  if(cur.jenis==="SISA")return SISA;
+  if(cur.jenis==="FRESH")return FRESH;
+  if(cur.grup==="JADI")return MENU;
+  return ITEMS.concat(manualItems()).filter(function(it){return it.grup===cur.grup;});}
+function renderJenis(){
+  var box=$("jenis");box.innerHTML="";var open=sisaOpen();
+  [["WASTE","WASTE","bahan dibuang"],
+   ["SISA","SISA DISPLAY",open?"menu jadi tersisa":"buka mulai 21:45"],
+   ["FRESH","FRESH TERIMINGAN","ambil fresh u/ nasi goreng"]].forEach(function(j){
+    var b=document.createElement("button");b.type="button";
+    b.innerHTML=esc(j[1])+"<small>"+esc(j[2])+"</small>";
+    b.classList.toggle("sel",cur.jenis===j[0]);
+    if(j[0]==="SISA"&&!open)b.disabled=true;
+    b.onclick=function(){
+      if(j[0]==="SISA"&&!sisaOpen()){toast("Sisa Display buka mulai 21:45",true);return;}
+      if(cur.jenis!==j[0])setJenis(j[0]);};
+    box.appendChild(b);});
+  $("waste-only").classList.toggle("hidden",!!isSisa());
+  $("item-lbl").innerHTML=(cur.jenis==="SISA"?"Menu sisa":
+    cur.jenis==="FRESH"?"Menu fresh terimingan":"Nama barang")+
+    " <small>wajib · ketuk dari daftar</small>";
+  $("qty-lbl").innerHTML=(cur.jenis==="SISA"?"Jumlah porsi":"Jumlah")+" <small>wajib</small>";
+  renderGrup();renderItems($("item-search").value.trim());tujuanNote();}
+function renderGrup(){
+  var box=$("grup");box.innerHTML="";
+  box.classList.toggle("hidden",cur.jenis!=="WASTE");
+  if(cur.jenis!=="WASTE"){
+    $("item-search").placeholder="cari menu, mis. cha gio…";return;}
+  GRUP.forEach(function(g){
+    var b=document.createElement("button");b.type="button";
+    b.innerHTML=esc(g[1])+"<small>"+esc(g[2])+"</small>";
+    b.classList.toggle("sel",cur.grup===g[0]);
+    b.classList.toggle("off",!!cur.grup&&cur.grup!==g[0]);
+    b.onclick=function(){
+      if(cur.grup===g[0])return;
+      cur.grup=g[0];cur.item=null;
+      $("item-search").value="";$("item-search").classList.remove("ok");
+      $("item-chosen").textContent="";$("same-day").textContent="";
+      $("item-search").placeholder=g[0]==="SAYUR"?"ketik, mis. cab, bombay, kemangi…":
+        g[0]==="PROTEIN"?"ketik, mis. urat, ayam, bakso…":
+        g[0]==="JADI"?"ketik, mis. nasi goreng, banh mi…":"ketik, mis. saos, kecap, minyak…";
+      renderGrup();renderItems("");validate();};
+    box.appendChild(b);});}
+function setJenis(j){
+  cur.jenis=j;cur.item=null;cur.reason=null;cur.grup=null;
+  $("item-search").value="";$("item-search").classList.remove("ok");
+  $("item-chosen").textContent="";$("qty").value="";$("same-day").textContent="";
+  $("pack-exp").value="";$("pack-act").value="";
+  renderReasons();updatePackBox();renderJenis();validate();}
+function wordHit(hay,w){
+  if(hay.indexOf(w)>=0)return true;
+  var alt=SINONIM[w]||null;
+  if(!alt&&w.length>=3)for(var k in SINONIM)
+    if(k.indexOf(w)===0)alt=(alt||[]).concat(SINONIM[k]);
+  return !!alt&&alt.some(function(a){return hay.indexOf(a)>=0;});}
+function renderItems(q){
+  var box=$("item-list");box.innerHTML="";
+  if(!cur||(cur.jenis==="WASTE"&&!cur.grup)){
+    box.innerHTML='<div class="note">Pilih kelompok dulu: Sayur / Frozen-protein / Menu jadi / Lainnya.</div>';
+    return;}
+  q=(q||"").toLowerCase();
+  var words=q?q.split(/\s+/):[];
+  var jenis=ej();
+  var rows=listBarang().filter(function(it){
+    var hay=" "+(it.code+" "+it.name+" "+it.desc+" "+it.category+" "+(it.extra||"")).toLowerCase()+" ";
+    return words.every(function(w){return wordHit(hay,w);});});
+  rows.sort(function(a,b){
+    return freq(b,jenis)-freq(a,jenis)||(a.name<b.name?-1:1);});
+  if(!rows.length){
+    box.innerHTML='<div class="note">Tidak ketemu. Coba kata lain atau kelompok lain, '+
+      'atau usulkan di Kamus.</div>';return;}
+  rows.slice(0,60).forEach(function(it){
+    var b=document.createElement("button");b.type="button";
+    var tj=it.extra&&cur.jenis==="SISA"?it.extra.split("|")[0]:"";
+    b.innerHTML=esc(it.name)+(freq(it,jenis)?' <span class="fq">'+freq(it,jenis)+"×</span>":"")+
+      "<small>"+(tj?'<span class="tj tj-'+tj.toLowerCase()+'">'+
+        esc(tj==="KE_PHO"?"KE PHO":tj==="JUAL_BESOK"?"JUAL BESOK":tj)+"</span> ":"")+
+      esc(it.code)+(isSisa()?" · "+esc(it.category):
+        it.grup==="JADI"&&it.extra?" · "+esc(it.extra):"")+
+      " · "+esc(unitLabel(it.uom))+"</small>";
+    b.onclick=function(){pickItem(it);};
+    box.appendChild(b);});
+  if(rows.length>60){
+    var d=document.createElement("div");d.className="note";
+    d.textContent="Menampilkan 60 dari "+rows.length+" barang. Ketik untuk mempersempit.";
+    box.appendChild(d);}}
+$("item-search").oninput=function(){
+  if(cur&&cur.item){cur.item=null;$("item-chosen").textContent="";
+    $("same-day").textContent="";$("pack-exp").value="";$("pack-act").value="";
+    if(isCk())updatePackBox();}
+  this.classList.remove("ok");
+  renderItems(this.value.trim());tujuanNote();validate();};
+function itemLabel(it){return it.code+" · "+it.name+
+  (isSisa()?" · "+it.category:"")+" · "+unitLabel(it.uom);}
+function pickItem(it){
+  cur.item=it;$("item-search").value=it.name;$("item-list").innerHTML="";
+  $("item-search").classList.add("ok");
+  $("item-chosen").textContent="✓ "+itemLabel(it);
+  $("pack-exp").value="";$("pack-act").value="";
+  tujuanNote();if(isCk())updatePackBox();
+  showSameDay();validate();}
+function tujuanNote(){
+  var n=$("tujuan-note"),it=cur&&cur.item;n.textContent="";
+  if(!it||cur.jenis!=="SISA")return;
+  var parts=(it.extra||"BELUM").split("|"),tj=parts[0];
+  n.textContent="→ "+(TUJUAN_TXT[tj]||tj)+(parts[1]?" ("+parts[1]+")":"")+
+    (tj==="WASTE"?". Langsung simpan, tanpa video.":"");}
+function showSameDay(){
+  var it=cur&&cur.item;if(!it){$("same-day").textContent="";return;}
+  var hariIni=dateKey(Date.now()),jenis=ej(),total=0,n=0;
+  state.records.forEach(function(r){
+    if(dateKey(r.ts)===hariIni&&r.kode===it.code&&r.jenis===jenis){
+      total+=r.qty;n++;}});
+  $("same-day").textContent=n?"Hari ini sudah tercatat "+n+"× · total "+
+    fmtQty(total)+" "+unitLabel(it.uom)+".":"";}
+function renderReasons(){
+  var box=$("reasons");box.innerHTML="";
+  REASONS.forEach(function(r){
+    var b=document.createElement("button");b.type="button";
+    b.innerHTML=esc(r.label)+"<small>"+esc(r.hint)+"</small>";
+    b.classList.toggle("sel",!!(cur&&cur.reason&&cur.reason.code===r.code));
+    b.onclick=function(){cur.reason=r;renderReasons();updatePackBox();validate();};
+    box.appendChild(b);});}
+function isCk(){return !!(cur&&cur.reason&&cur.reason.fault==="CK");}
+function updatePackBox(){
+  var on=isCk();$("pack-box").classList.toggle("hidden",!on);
+  $("qty").readOnly=on;
+  if(!on){$("qty-lbl").innerHTML=(cur&&cur.jenis==="SISA"?"Jumlah porsi":"Jumlah")+
+      " <small>wajib</small>";return;}
+  $("qty-lbl").textContent="Jumlah waste (otomatis = selisih)";
+  var u=cur.item?unitLabel(cur.item.uom):"";
+  $("pack-u1").textContent=u;$("pack-u2").textContent=u;
+  if(cur.item&&cur.item.pack&&!$("pack-exp").value)$("pack-exp").value=cur.item.pack;
+  packCalc();}
+function packCalc(){
+  var exp=parseFloat($("pack-exp").value),act=parseFloat($("pack-act").value);
+  var msg=[];
+  if(cur&&cur.item&&cur.item.pack&&!isNaN(exp)&&exp!==cur.item.pack)
+    msg.push("Isi standar diubah dari daftar ("+fmtQty(cur.item.pack)+")");
+  if(!isNaN(exp)&&!isNaN(act)){
+    if(act>=exp){msg.push("Isi sebenarnya harus lebih kecil dari isi standar");$("qty").value="";}
+    else $("qty").value=fmtQty(Math.round((exp-act)*1000)/1000);
+  }else $("qty").value="";
+  $("pack-note").textContent=msg.join(" · ");validate();}
+$("pack-exp").oninput=packCalc;$("pack-act").oninput=packCalc;
+$("qty").oninput=validate;
+function validate(){
+  var ok=!!(state.photo&&cur&&cur.item&&parseQty($("qty").value)>0&&
+    (isSisa()||cur.reason)&&(cur.jenis!=="WASTE"||cur.grup));
+  $("btn-save").disabled=!ok;
+  $("uom").textContent=cur&&cur.item?unitLabel(cur.item.uom):"–";
+  $("qty-note").textContent=cur&&cur.item&&cur.item.pack&&cur.item.pack>1&&!isCk()?
+    "1 pack isi "+fmtQty(cur.item.pack)+" "+unitLabel(cur.item.uom)+".":"";}
+$("btn-save").onclick=function(){
+  if(!cur||!cur.item)return;
+  var it=cur.item,qty=parseQty($("qty").value),jenis=ej();
+  var kategori=jenis==="FRESH"?"Fresh terimingan":jenis==="SISA"?"Sisa display":
+    jenis==="MENU"?"Menu jadi":"Waste";
+  var alasan=isSisa()?"":cur.reason.label;
+  var catatan=$("catatan").value.trim();
   confirmBox("Simpan Waste?",
-    barang.nama + (barang.kode ? " · " + barang.kode : "") + "\n" +
-    fmtQty(qty) + " " + state.unit + " · " + state.kategori + " · " + alasan +
-    (catatan ? "\nCatatan: " + catatan : ""),
-    "Oke", function(){
-      if (barang.manual && !state.items.some(function(i){ return i.nama === barang.nama; })){
-        state.items.push({ nama: barang.nama, kode: barang.kode });
-        save(LS_ITEMS, state.items);
-      }
+    it.name+" · "+it.code+"\n"+fmtQty(qty)+" "+unitLabel(it.uom)+" · "+kategori+
+    (alasan?" · "+alasan:"")+(catatan?"\nCatatan: "+catatan:"")+
+    "\nTanpa video buang.",
+    "Oke",function(){
       state.records.unshift({
-        id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
-        ts: Date.now(), nama: barang.nama, kode: barang.kode, qty: qty,
-        unit: state.unit, kategori: state.kategori, alasan: alasan,
-        catatan: catatan, status: "menunggu kirim", photo: state.photo
-      });
-      if (!save(LS_RECORDS, state.records)){
-        /* foto tetap di layar, tidak hilang: ekspor/hapus catatan lama lalu simpan lagi */
+        id:Date.now()+"-"+Math.random().toString(36).slice(2,7),ts:Date.now(),
+        nama:it.name,kode:it.code,qty:qty,unit:unitLabel(it.uom),uom:it.uom,
+        jenis:jenis,kategori:kategori,grup:cur.grup||"",category:it.category||"",
+        tujuan:cur.jenis==="SISA"?(it.extra||"").split("|")[0]:"",
+        alasan:alasan,catatan:catatan,status:"menunggu kirim",cek:"belum",
+        photo:state.photo});
+      if(!save(LS_RECORDS,state.records)){
         state.records.shift();
-        toast("Penyimpanan penuh, catatan belum tersimpan. Foto tetap di layar: ekspor CSV / hapus catatan lama, lalu Simpan lagi.", true);
-        return;
-      }
-      state.photo = null;
-      $("preview").classList.add("hidden"); $("preview").removeAttribute("src");
-      $("frameEmpty").classList.remove("hidden");
-      $("badgeFoto").style.display = "none";
-      $("btnCamera").textContent = "Nyalakan Kamera";
-      $("qty").value = "1"; $("catatan").value = "";
-      $("manualNama").value = ""; $("manualKode").value = "";
-      renderBarang(barang.nama); renderRiwayat();
+        toast("Penyimpanan penuh, catatan belum tersimpan. Foto tetap di layar: ekspor CSV / hapus catatan lama, lalu SIMPAN lagi.",true);
+        return;}
+      state.photo=null;updateBadges();
       toast("Waste tersimpan ✓ Status: menunggu kirim");
-      tampil("riwayat");
-    }, state.photo);
-};
+      show("scr-list");
+    },state.photo);};
 
 /* ---------- riwayat ---------- */
-function chipKelas(k){ return k === "Fresh" ? "chip-fresh" : k === "Waste" ? "chip-waste" : "chip-display"; }
+function jenisTag(r){
+  return r.jenis==="FRESH"?["FRESH","tag-fresh"]:r.jenis==="SISA"?["SISA","tag-sisa"]:
+    r.jenis==="MENU"?["MENU JADI","tag-menu"]:["WASTE","tag-waste"];}
 function terfilter(){
-  var tgl = $("filterTanggal").value, cari = $("filterCari").value.trim().toLowerCase();
+  var tgl=$("hist-date").value,cari=$("hist-q").value.trim().toLowerCase();
   return state.records.filter(function(r){
-    if (tgl && dateKey(r.ts) !== tgl) return false;
-    if (cari && (r.nama + " " + r.kode).toLowerCase().indexOf(cari) === -1) return false;
-    return true;
-  });
-}
+    if(tgl&&dateKey(r.ts)!==tgl)return false;
+    if(cari&&(r.nama+" "+r.kode+" "+r.alasan+" "+r.kategori).toLowerCase()
+        .indexOf(cari)===-1)return false;
+    return true;});}
+function recHTML(r,withPick){
+  var tag=jenisTag(r),done=r.status==="masuk form";
+  return (withPick?'<input type="checkbox" class="pick" data-id="'+esc(r.id)+'"'+
+      (state.selected[r.id]?" checked":"")+(r.photo?"":" disabled")+">":"")+
+    (r.photo?'<img src="'+r.photo+'" alt="">':
+      '<span class="nophoto">foto sudah terhapus</span>')+
+    '<span class="main"><span class="name"><span class="tag '+tag[1]+'">'+tag[0]+
+      "</span>"+esc(r.nama)+" · "+esc(fmtQty(r.qty))+" "+esc(r.unit)+"</span>"+
+    '<span class="meta" style="display:block">'+esc(r.kode||"-")+" · "+
+      esc(r.category&&r.jenis!=="WASTE"?r.category:r.alasan||r.kategori)+"<br>"+
+      (r.catatan?esc(r.catatan)+" · ":"")+jam(r.ts)+
+      (r.photo?"<br>"+sisaHariFoto(r)+" hari lagi foto terhapus dari HP":"")+"</span>"+
+    '<span class="status '+(done?"st-done":"st-wait")+'" style="display:block">'+
+      esc(r.status)+(done?" ✓":"")+(r.cek==="sudah"?" · sudah dicek":" · belum dicek")+
+      "</span></span>";}
 function renderRiwayat(){
-  $("countPill").textContent = state.records.length + " catatan";
-  var hariIni = dateKey(Date.now()), n = 0, pcs = 0, gram = 0;
-  state.records.forEach(function(r){
-    if (dateKey(r.ts) !== hariIni) return;
-    n++; if (r.unit === "pcs") pcs += r.qty; else gram += r.qty;
-  });
-  $("sumCatatan").textContent = n;
-  $("sumPcs").textContent = fmtQty(pcs);
-  $("sumGram").textContent = fmtQty(gram);
-
-  var list = terfilter();
-  var kbFoto = Math.round(state.records.reduce(function(a, r){
-    return a + (r.photo ? r.photo.length * 0.75 : 0); }, 0) / 1024);
-  $("infoRiwayat").textContent = list.length + " catatan tampil · foto terhapus dari browser setelah 30 hari · penyimpanan foto ±" + kbFoto + " KB.";
-  var box = $("listRiwayat"); box.innerHTML = "";
-  if (!list.length){
-    box.innerHTML = '<div class="card empty-list">Belum ada catatan waste.<br>Ambil foto di layar Kamera, lalu Simpan Waste.</div>';
-    return;
-  }
-  var grup = {};
-  list.forEach(function(r){ var k = dateKey(r.ts); (grup[k] = grup[k] || []).push(r); });
+  var list=terfilter();
+  var hariIni=dateKey(Date.now()),n=0;
+  state.records.forEach(function(r){if(dateKey(r.ts)===hariIni)n++;});
+  var kbFoto=Math.round(state.records.reduce(function(a,r){
+    return a+(r.photo?r.photo.length*0.75:0);},0)/1024);
+  $("hist-sum").textContent=list.length+" catatan tampil · hari ini "+n+
+    " catatan · foto terhapus dari HP setelah 30 hari · penyimpanan foto ±"+kbFoto+" KB.";
+  var box=$("list-body");box.innerHTML="";
+  if(!list.length){
+    box.innerHTML='<div class="empty-list">Belum ada catatan waste.<br>'+
+      "Jepret foto di layar Kamera, lalu Catat waste.</div>";}
+  var grup={};
+  list.forEach(function(r){var k=dateKey(r.ts);(grup[k]=grup[k]||[]).push(r);});
   Object.keys(grup).sort().reverse().forEach(function(k){
-    var h = document.createElement("div"); h.className = "day";
-    h.textContent = labelTanggal(k); box.appendChild(h);
+    var h=document.createElement("div");h.className="day";
+    h.textContent=labelTanggal(k);box.appendChild(h);
     grup[k].forEach(function(r){
-      var b = document.createElement("button"); b.type = "button"; b.className = "rec";
-      var foto = r.photo
-        ? '<img src="' + r.photo + '" alt="">'
-        : '<span class="nophoto">foto sudah terhapus</span>';
-      var done = r.status === "masuk form";
-      b.innerHTML = foto + '<span class="main">' +
-        '<span class="name"><span class="chip ' + chipKelas(r.kategori) + '">' +
-          esc(r.kategori.toUpperCase()) + '</span>' + esc(r.nama) + ' · ' +
-          esc(fmtQty(r.qty)) + ' ' + esc(r.unit) + '</span>' +
-        '<span class="meta" style="display:block">' +
-          esc(r.kode || "-") + ' · ' + esc(r.alasan) + '<br>' +
-          (r.catatan ? esc(r.catatan) + ' · ' : '') + jam(r.ts) +
-          (r.photo ? '<br>' + sisaHariFoto(r) + ' hari lagi foto terhapus' : '') +
-        '</span>' +
-        '<span class="status ' + (done ? "st-done" : "st-wait") + '" style="display:block">' +
-          esc(r.status) + (done ? ' ✓' : '') + '</span></span>';
-      b.onclick = function(){ detail(r); };
-      box.appendChild(b);
-    });
-  });
-}
+      var b=document.createElement("div");b.className="rec";
+      b.innerHTML=recHTML(r,state.pilih);
+      if(state.pilih){
+        var cb=b.querySelector(".pick");
+        if(cb)cb.onchange=function(){
+          if(cb.checked)state.selected[r.id]=1;else delete state.selected[r.id];
+          updateSelBar();};
+      }else{
+        b.style.cursor="pointer";
+        b.onclick=function(){detail(r);};
+      }
+      box.appendChild(b);});});
+  $("sel-bar").classList.toggle("hidden",!state.pilih);
+  updateSelBar();updateBadges();}
+function updateSelBar(){
+  var n=Object.keys(state.selected).length;
+  $("sel-n").textContent=n?n+" foto dipilih":"Pilih foto";
+  $("sel-dl").disabled=!n;}
+$("hist-date").onchange=renderRiwayat;
+$("hist-q").oninput=renderRiwayat;
+$("hist-clear").onclick=function(){
+  $("hist-date").value="";$("hist-q").value="";renderRiwayat();};
+$("hist-pilih").onclick=function(){
+  state.pilih=!state.pilih;state.selected={};
+  this.textContent=state.pilih?"Batal pilih":"Pilih";renderRiwayat();};
+$("sel-dl").onclick=function(){
+  var dipilih=state.records.filter(function(r){return state.selected[r.id]&&r.photo;});
+  if(!dipilih.length)return;
+  confirmBox("Unduh Foto?","Unduh "+dipilih.length+" foto waste ke HP?","Oke",function(){
+    dipilih.forEach(function(r,i){
+      setTimeout(function(){
+        var a=document.createElement("a");a.href=r.photo;
+        a.download="waste-"+dateKey(r.ts)+"-"+(r.kode||r.nama)+".jpg";
+        document.body.appendChild(a);a.click();a.remove();},i*350);});
+    toast("Mengunduh "+dipilih.length+" foto…");});};
 function detail(r){
   confirmBox(r.nama,
-    (r.kode ? r.kode + "\n" : "") + fmtQty(r.qty) + " " + r.unit + " · " + r.kategori +
-    "\nAlasan: " + r.alasan + "\n" + labelTanggal(dateKey(r.ts)) + " · " + jam(r.ts) +
-    (r.catatan ? "\nCatatan: " + r.catatan : "") +
-    "\nStatus: " + r.status + "\n\nHapus catatan ini?",
-    "Hapus", function(){
-      state.records = state.records.filter(function(x){ return x.id !== r.id; });
-      save(LS_RECORDS, state.records); renderRiwayat();
-      toast("Catatan dihapus.");
-    }, r.photo);
-}
-$("filterTanggal").onchange = renderRiwayat;
-$("filterCari").oninput = renderRiwayat;
-$("btnSemua").onclick = function(){
-  $("filterTanggal").value = ""; $("filterCari").value = ""; renderRiwayat();
-};
+    (r.kode?r.kode+"\n":"")+fmtQty(r.qty)+" "+r.unit+" · "+r.kategori+
+    (r.alasan?"\nAlasan: "+r.alasan:"")+
+    (r.tujuan?"\nTujuan: "+(TUJUAN_TXT[r.tujuan]||r.tujuan):"")+
+    "\n"+labelTanggal(dateKey(r.ts))+" · "+jam(r.ts)+
+    (r.catatan?"\nCatatan: "+r.catatan:"")+
+    "\nStatus: "+r.status+" · "+(r.cek==="sudah"?"sudah dicek":"belum dicek")+
+    "\n\nHapus catatan ini?",
+    "Hapus",function(){
+      state.records=state.records.filter(function(x){return x.id!==r.id;});
+      save(LS_RECORDS,state.records);renderRiwayat();toast("Catatan dihapus.");
+    },r.photo);}
+
+/* ---------- cek waste ---------- */
+function renderCek(){
+  var list=state.records.filter(function(r){return r.cek!=="sudah";});
+  $("cek-sum").textContent=list.length?
+    list.length+" catatan menunggu dicek. Setujui kalau foto, barang, dan jumlah sudah benar.":
+    "Semua catatan sudah dicek.";
+  var box=$("cek-body");box.innerHTML="";
+  if(!list.length)box.innerHTML='<div class="empty-list">Tidak ada waste yang menunggu dicek. ✓</div>';
+  list.forEach(function(r){
+    var d=document.createElement("div");d.className="rec";
+    d.innerHTML=recHTML(r,false)+
+      '<span class="cek-act" style="flex-basis:100%">'+
+      '<button type="button" class="btn-ok">Setujui</button>'+
+      '<button type="button" class="btn-del">Hapus</button></span>';
+    d.style.flexWrap="wrap";
+    d.querySelector(".btn-ok").onclick=function(){
+      confirmBox("Setujui Waste?",r.nama+" · "+fmtQty(r.qty)+" "+r.unit,"Oke",function(){
+        r.cek="sudah";save(LS_RECORDS,state.records);renderCek();updateBadges();
+        toast("Waste disetujui ✓");},r.photo);};
+    d.querySelector(".btn-del").onclick=function(){detail(r);};
+    box.appendChild(d);});
+  $("btn-cek-all").disabled=!list.length;updateBadges();}
+$("btn-cek-all").onclick=function(){
+  var list=state.records.filter(function(r){return r.cek!=="sudah";});
+  if(!list.length)return;
+  confirmBox("Setujui Semua?","Setujui "+list.length+" catatan waste?","Oke",function(){
+    list.forEach(function(r){r.cek="sudah";});
+    save(LS_RECORDS,state.records);renderCek();updateBadges();
+    toast(list.length+" waste disetujui ✓");});};
+
+/* ---------- usulan kamus ---------- */
+function renderKamus(){
+  $("kamus-sum").textContent=state.kamus.length+" usulan menunggu persetujuan owner. "+
+    "Daftar resmi: "+ITEMS.length+" SKU waste + "+SISA.length+" sisa display + "+
+    FRESH.length+" fresh + "+MENU.length+" menu jadi.";
+  var box=$("kamus-body");box.innerHTML="";
+  if(!state.kamus.length)
+    box.innerHTML='<div class="empty-list">Belum ada usulan kamus.</div>';
+  state.kamus.forEach(function(u,i){
+    var d=document.createElement("div");d.className="rec";d.style.flexWrap="wrap";
+    d.innerHTML='<span class="main"><span class="name">'+esc(u.nama)+"</span>"+
+      '<span class="meta" style="display:block">'+esc(u.kode||"tanpa kode")+
+      (u.catatan?" · "+esc(u.catatan):"")+"</span></span>"+
+      '<span class="cek-act" style="flex-basis:100%">'+
+      '<button type="button" class="btn-ok">Setujui</button>'+
+      '<button type="button" class="btn-del">Tolak</button></span>';
+    d.querySelector(".btn-ok").onclick=function(){
+      confirmBox("Setujui Usulan?",u.nama+(u.kode?" · "+u.kode:"")+
+        "\nBarang masuk daftar Lainnya di Catat waste.","Oke",function(){
+        if(!state.manual.some(function(m){return m.nama===u.nama;}))
+          state.manual.push({nama:u.nama,kode:u.kode||""});
+        save(LS_ITEMS,state.manual);
+        state.kamus.splice(i,1);save(LS_KAMUS,state.kamus);
+        renderKamus();updateBadges();toast("Barang masuk daftar ✓");});};
+    d.querySelector(".btn-del").onclick=function(){
+      confirmBox("Tolak Usulan?",u.nama,"Oke",function(){
+        state.kamus.splice(i,1);save(LS_KAMUS,state.kamus);
+        renderKamus();updateBadges();toast("Usulan ditolak.");});};
+    box.appendChild(d);});
+  updateBadges();}
+$("kamus-add").onclick=function(){
+  var nama=$("kamus-nama").value.trim().toUpperCase();
+  var kode=$("kamus-kode").value.trim().toUpperCase();
+  var catatan=$("kamus-catatan").value.trim();
+  if(!nama){toast("Isi nama barang usulan dulu.",true);return;}
+  confirmBox("Usulkan Barang?",nama+(kode?" · "+kode:""),"Oke",function(){
+    state.kamus.unshift({nama:nama,kode:kode,catatan:catatan,ts:Date.now()});
+    save(LS_KAMUS,state.kamus);
+    $("kamus-nama").value="";$("kamus-kode").value="";$("kamus-catatan").value="";
+    renderKamus();toast("Usulan kamus tersimpan.");});};
 
 /* ---------- ekspor CSV / share ---------- */
 function csvCell(s){
-  s = String(s == null ? "" : s);
-  /* cegah catatan/nama yang diawali = + - @ jadi formula di Sheet */
-  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
-  return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-}
-$("btnExport").onclick = function(){
-  var list = terfilter();
-  if (!list.length){ toast("Tidak ada catatan untuk diekspor.", true); return; }
+  s=String(s==null?"":s);
+  if(/^[=+\-@\t\r]/.test(s))s="'"+s;
+  return /[",\n;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+$("btn-export").onclick=function(){
+  var list=terfilter();
+  if(!list.length){toast("Tidak ada catatan untuk diekspor.",true);return;}
   confirmBox("Ekspor CSV?",
-    list.length + " catatan diekspor untuk dibuka/diimpor ke Sheet.\n" +
+    list.length+" catatan diekspor untuk dibuka/diimpor ke Sheet.\n"+
     "Sesudah ekspor statusnya berubah jadi masuk form.",
-    "Oke", function(){
-      var rows = [["Tanggal","Jam","Kategori","Nama Barang","Kode","Qty","Satuan","Alasan","Catatan","Status","Foto"]];
-      list.slice().sort(function(a,b){ return a.ts - b.ts; }).forEach(function(r){
-        rows.push([dateKey(r.ts), jam(r.ts), r.kategori, r.nama, r.kode,
-          fmtQty(r.qty), r.unit, r.alasan, r.catatan, r.status,
-          r.photo ? "ada" : "sudah terhapus"]);
-      });
-      var csv = "\ufeff" + rows.map(function(row){
-        return row.map(csvCell).join(";"); }).join("\r\n");
-      var namaFile = "report-waste-" + dateKey(Date.now()) + ".csv";
-      var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
-      var file = null;
-      try{ file = new File([blob], namaFile, { type: "text/csv" }); }catch(e){ file = null; }
+    "Oke",function(){
+      var rows=[["Tanggal","Jam","Jenis","Kategori","Grup","Nama Barang","Kode","Qty",
+        "Satuan","Alasan","Tujuan","Catatan","Status","Cek","Foto"]];
+      list.slice().sort(function(a,b){return a.ts-b.ts;}).forEach(function(r){
+        rows.push([dateKey(r.ts),jam(r.ts),r.jenis,r.kategori,r.grup,r.nama,r.kode,
+          fmtQty(r.qty),r.unit,r.alasan,r.tujuan,r.catatan,r.status,
+          r.cek==="sudah"?"sudah dicek":"belum dicek",r.photo?"ada":"sudah terhapus"]);});
+      var csv="\ufeff"+rows.map(function(row){
+        return row.map(csvCell).join(";");}).join("\r\n");
+      var namaFile="report-waste-"+dateKey(Date.now())+".csv";
+      var blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+      var file=null;
+      try{file=new File([blob],namaFile,{type:"text/csv"});}catch(e){file=null;}
       function tandai(){
-        var ids = {}; list.forEach(function(r){ ids[r.id] = 1; });
-        state.records.forEach(function(r){ if (ids[r.id]) r.status = "masuk form"; });
-        save(LS_RECORDS, state.records); renderRiwayat();
-      }
+        var ids={};list.forEach(function(r){ids[r.id]=1;});
+        state.records.forEach(function(r){if(ids[r.id])r.status="masuk form";});
+        save(LS_RECORDS,state.records);renderRiwayat();}
       function unduh(){
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(blob); a.download = namaFile;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-        tandai(); toast("CSV terunduh \u2713 Status: masuk form");
-      }
-      var bisaShare = false;
-      try{ bisaShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] })); }
-      catch(e){ bisaShare = false; }
-      if (bisaShare){
-        navigator.share({ files: [file], title: "Report Waste" })
-          .then(function(){ tandai(); toast("CSV dibagikan \u2713 Status: masuk form"); })
+        var a=document.createElement("a");
+        a.href=URL.createObjectURL(blob);a.download=namaFile;
+        document.body.appendChild(a);a.click();a.remove();
+        setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+        tandai();toast("CSV terunduh ✓ Status: masuk form");}
+      var bisaShare=false;
+      try{bisaShare=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}));}
+      catch(e){bisaShare=false;}
+      if(bisaShare){
+        navigator.share({files:[file],title:"Report Waste"})
+          .then(function(){tandai();toast("CSV dibagikan ✓ Status: masuk form");})
           .catch(function(err){
-            /* dibatalkan pengguna: status tidak berubah. Gagal lain: unduh saja. */
-            if (!err || err.name !== "AbortError") unduh();
-          });
-      } else unduh();
-    });
-};
-
-/* ---------- navigasi ---------- */
-function tampil(layar){
-  var kamera = layar === "kamera";
-  $("screenKamera").classList.toggle("hidden", !kamera);
-  $("screenRiwayat").classList.toggle("hidden", kamera);
-  $("navKamera").className = kamera ? "on" : "";
-  $("navRiwayat").className = kamera ? "" : "on";
-  if (!kamera){ resetCameraUI(); renderRiwayat(); }
-  window.scrollTo(0, 0);
-}
-$("navKamera").onclick = function(){ tampil("kamera"); };
-$("navRiwayat").onclick = function(){ tampil("riwayat"); };
+            if(!err||err.name!=="AbortError")unduh();});
+      }else unduh();
+    });};
 
 bersihkanFotoLama();
-renderBarang();
-renderRiwayat();
+updateBadges();
+startCamera();
 </script>
 </body>
 </html>
