@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07111f">
+<meta name="description" content="Ghost Report Waste PBB Mall Puri - report waste tanpa video buang">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%BB%3C/text%3E%3C/svg%3E">
 <title>Ghost Report Waste</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -150,7 +152,7 @@
       </div>
       <input type="file" id="fileCamera" accept="image/*" capture="environment" class="hidden">
       <input type="file" id="fileGallery" accept="image/*" class="hidden">
-      <div class="hint">Kalau kamera browser tidak bisa dibuka, tombol kamera otomatis membuka kamera HP. Foto wajib sebelum simpan.</div>
+      <div class="hint">Kalau kamera browser tidak bisa dibuka, tombolnya berubah jadi Buka Kamera HP. Foto wajib sebelum simpan, dan dikompres otomatis supaya penyimpanan tidak cepat penuh.</div>
     </section>
 
     <section class="card">
@@ -258,8 +260,28 @@ var DEFAULT_ITEMS = [
 ];
 var state = {
   photo: null, stream: null, unit: "pcs", kategori: "Fresh",
-  records: load(LS_RECORDS, []), items: load(LS_ITEMS, null), modalCb: null
+  records: load(LS_RECORDS, []), items: load(LS_ITEMS, null), modalCb: null,
+  cameraFallback: false
 };
+/* data lama/rusak tidak boleh bikin aplikasi crash saat dibuka */
+if (!Array.isArray(state.records)) state.records = [];
+state.records = state.records.filter(function(r){
+  return r && typeof r === "object" && r.nama && isFinite(+r.ts);
+}).map(function(r){
+  r.ts = +r.ts; r.qty = parseFloat(r.qty) || 0;
+  r.kode = r.kode || ""; r.catatan = r.catatan || "";
+  r.unit = r.unit === "g" ? "g" : "pcs";
+  if (["Fresh","Waste","Sisa Display"].indexOf(r.kategori) === -1) r.kategori = "Waste";
+  r.alasan = r.alasan || "Lainnya";
+  r.status = r.status === "masuk form" ? "masuk form" : "menunggu kirim";
+  if (!r.photo || String(r.photo).indexOf("data:image/") !== 0) r.photo = null;
+  if (!r.id) r.id = String(r.ts);
+  return r;
+});
+if (!Array.isArray(state.items)) state.items = null;
+if (state.items) state.items = state.items.filter(function(i){
+  return i && typeof i.nama === "string" && i.nama.trim();
+}).map(function(i){ return { nama: i.nama, kode: i.kode || "" }; });
 if (!state.items || !state.items.length) state.items = DEFAULT_ITEMS.slice();
 
 function $(id){ return document.getElementById(id); }
@@ -305,6 +327,12 @@ $("modalOke").onclick = function(){
   var cb = state.modalCb; state.modalCb = null;
   if (cb) cb();
 };
+$("modalWrap").onclick = function(e){
+  if (e.target === this){ this.classList.remove("show"); state.modalCb = null; }
+};
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape"){ $("modalWrap").classList.remove("show"); state.modalCb = null; }
+});
 
 /* ---------- foto kedaluwarsa 30 hari ---------- */
 function bersihkanFotoLama(){
@@ -353,6 +381,7 @@ function barangTerpilih(){
 
 /* ---------- kamera & foto ---------- */
 function setPhoto(dataUrl){
+  if (!dataUrl){ toast("Foto tidak bisa diproses, coba lagi.", true); return; }
   state.photo = dataUrl;
   var img = $("preview");
   img.src = dataUrl; img.classList.remove("hidden");
@@ -364,49 +393,109 @@ function setPhoto(dataUrl){
 }
 function stopStream(){
   if (state.stream){ state.stream.getTracks().forEach(function(t){ t.stop(); }); state.stream = null; }
+  var v = $("video"); if (v) v.srcObject = null;
 }
+/* sesudah kamera dimatikan (pindah layar / aplikasi diminimize) tampilan
+   dikembalikan ke foto siap atau kotak kosong, bukan video blank */
+function resetCameraUI(){
+  var adaStream = !!state.stream;
+  stopStream();
+  if (!adaStream) return;
+  $("video").classList.add("hidden");
+  if (state.photo){
+    $("preview").classList.remove("hidden");
+    $("frameEmpty").classList.add("hidden");
+    $("badgeFoto").style.display = "block";
+    $("btnCamera").textContent = "Ambil Ulang";
+  } else {
+    $("preview").classList.add("hidden");
+    $("frameEmpty").classList.remove("hidden");
+    $("badgeFoto").style.display = "none";
+    $("btnCamera").textContent = state.cameraFallback ? "Buka Kamera HP" : "Nyalakan Kamera";
+  }
+}
+document.addEventListener("visibilitychange", function(){
+  if (document.hidden) resetCameraUI();
+});
+/* Kompres sampai kecil: localStorage browser cuma sekitar 5 MB, jadi target
+   tiap foto maksimal ~120 ribu karakter data URL (sekitar 90 KB) supaya
+   puluhan catatan tetap muat tanpa overflow. */
 function kompresFoto(sumber, lebar, tinggi){
-  var maks = 900, skala = Math.min(1, maks / Math.max(lebar, tinggi));
-  var c = document.createElement("canvas");
-  c.width = Math.round(lebar * skala); c.height = Math.round(tinggi * skala);
-  c.getContext("2d").drawImage(sumber, 0, 0, c.width, c.height);
-  return c.toDataURL("image/jpeg", 0.72);
+  if (!lebar || !tinggi) return null;
+  var maks = 800, target = 120000, skala = Math.min(1, maks / Math.max(lebar, tinggi));
+  var kualitas = [0.72, 0.62, 0.52, 0.42];
+  for (var putaran = 0; putaran < 4; putaran++){
+    var c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(lebar * skala));
+    c.height = Math.max(1, Math.round(tinggi * skala));
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(sumber, 0, 0, c.width, c.height);
+    for (var i = 0; i < kualitas.length; i++){
+      var hasil = c.toDataURL("image/jpeg", kualitas[i]);
+      if (hasil.length <= target || (putaran === 3 && i === kualitas.length - 1)) return hasil;
+    }
+    skala *= 0.75;
+  }
+  return null;
 }
 $("btnCamera").onclick = function(){
   if (state.stream){ /* jepret dari video */
     var v = $("video");
-    setPhoto(kompresFoto(v, v.videoWidth || 900, v.videoHeight || 675));
+    if (!v.videoWidth){ toast("Kamera masih menyiapkan gambar, tunggu sebentar lalu ketuk lagi.", true); return; }
+    setPhoto(kompresFoto(v, v.videoWidth, v.videoHeight));
     return;
   }
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+  if (state.cameraFallback){ $("fileCamera").click(); return; }
+  if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    state.cameraFallback = true;
+    this.textContent = "Buka Kamera HP";
     $("fileCamera").click(); return;
   }
   var btn = this; btn.disabled = true;
-  btn.innerHTML = '<span class="spinner"></span>Memuat…';
-  navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false })
+  btn.innerHTML = '<span class="spinner"></span>Memuat\u2026';
+  navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 } }, audio: false })
     .then(function(stream){
       state.stream = stream;
       var v = $("video"); v.srcObject = stream;
+      var p = v.play(); if (p && p.catch) p.catch(function(){});
       v.classList.remove("hidden");
       $("preview").classList.add("hidden");
       $("frameEmpty").classList.add("hidden");
       $("badgeFoto").style.display = "none";
-      btn.textContent = "📸 Ambil Foto";
+      btn.textContent = "\uD83D\uDCF8 Ambil Foto";
     })
-    .catch(function(){ $("fileCamera").click(); btn.textContent = "Nyalakan Kamera"; })
-    .finally(function(){ btn.disabled = false; });
+    .catch(function(){
+      /* Klik file input dari sini bisa terblokir browser (bukan ketukan
+         langsung), jadi tombol diubah dan pengguna mengetuk sekali lagi. */
+      state.cameraFallback = true;
+      btn.textContent = "Buka Kamera HP";
+      toast("Kamera browser tidak bisa dibuka. Ketuk Buka Kamera HP.", true);
+    })
+    .then(function(){ btn.disabled = false; }, function(){ btn.disabled = false; });
 };
 $("btnGallery").onclick = function(){ $("fileGallery").click(); };
 function dariFile(input){
   var f = input.files && input.files[0]; input.value = "";
   if (!f) return;
-  var url = URL.createObjectURL(f), img = new Image();
-  img.onload = function(){
-    setPhoto(kompresFoto(img, img.naturalWidth, img.naturalHeight));
-    URL.revokeObjectURL(url);
-  };
-  img.onerror = function(){ URL.revokeObjectURL(url); toast("Foto tidak bisa dibaca.", true); };
-  img.src = url;
+  if (f.type && f.type.indexOf("image/") !== 0){ toast("File itu bukan foto.", true); return; }
+  function lewatImg(){
+    var url = URL.createObjectURL(f), img = new Image();
+    img.onload = function(){
+      setPhoto(kompresFoto(img, img.naturalWidth, img.naturalHeight));
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); toast("Foto tidak bisa dibaca.", true); };
+    img.src = url;
+  }
+  if (window.createImageBitmap){
+    /* imageOrientation from-image: foto galeri tidak miring/terbalik */
+    createImageBitmap(f, { imageOrientation: "from-image" }).then(function(bmp){
+      setPhoto(kompresFoto(bmp, bmp.width, bmp.height));
+      if (bmp.close) bmp.close();
+    }).catch(lewatImg);
+  } else lewatImg();
 }
 $("fileCamera").onchange = function(){ dariFile(this); };
 $("fileGallery").onchange = function(){ dariFile(this); };
@@ -417,6 +506,10 @@ $("qtyMinus").onclick = function(){
 };
 $("qtyPlus").onclick = function(){
   $("qty").value = fmtQty(parseQty($("qty").value) + 1);
+};
+$("qty").onchange = function(){
+  var n = parseQty(this.value);
+  this.value = fmtQty(Math.max(0, n));
 };
 $("segUnit").onclick = function(e){
   var b = e.target.closest("button"); if (!b) return;
@@ -435,7 +528,10 @@ $("segKategori").onclick = function(e){
 /* ---------- simpan ---------- */
 $("btnSave").onclick = function(){
   var barang = barangTerpilih(), qty = parseQty($("qty").value);
-  if (!state.photo){ toast("Ambil foto waste dulu.", true); return; }
+  if (!state.photo){
+    toast(state.stream ? "Ketuk Ambil Foto dulu, baru Simpan Waste." : "Ambil foto waste dulu.", true);
+    return;
+  }
   if (!barang){ toast("Isi nama barang dulu.", true); return; }
   if (qty <= 0){ toast("Jumlah wajib lebih dari 0.", true); return; }
   var alasan = $("selAlasan").value, catatan = $("catatan").value.trim();
@@ -454,7 +550,12 @@ $("btnSave").onclick = function(){
         unit: state.unit, kategori: state.kategori, alasan: alasan,
         catatan: catatan, status: "menunggu kirim", photo: state.photo
       });
-      if (!save(LS_RECORDS, state.records)){ state.records.shift(); return; }
+      if (!save(LS_RECORDS, state.records)){
+        /* foto tetap di layar, tidak hilang: ekspor/hapus catatan lama lalu simpan lagi */
+        state.records.shift();
+        toast("Penyimpanan penuh, catatan belum tersimpan. Foto tetap di layar: ekspor CSV / hapus catatan lama, lalu Simpan lagi.", true);
+        return;
+      }
       state.photo = null;
       $("preview").classList.add("hidden"); $("preview").removeAttribute("src");
       $("frameEmpty").classList.remove("hidden");
@@ -490,7 +591,9 @@ function renderRiwayat(){
   $("sumGram").textContent = fmtQty(gram);
 
   var list = terfilter();
-  $("infoRiwayat").textContent = list.length + " catatan tampil · foto terhapus dari browser setelah 30 hari.";
+  var kbFoto = Math.round(state.records.reduce(function(a, r){
+    return a + (r.photo ? r.photo.length * 0.75 : 0); }, 0) / 1024);
+  $("infoRiwayat").textContent = list.length + " catatan tampil · foto terhapus dari browser setelah 30 hari · penyimpanan foto ±" + kbFoto + " KB.";
   var box = $("listRiwayat"); box.innerHTML = "";
   if (!list.length){
     box.innerHTML = '<div class="card empty-list">Belum ada catatan waste.<br>Ambil foto di layar Kamera, lalu Simpan Waste.</div>';
@@ -544,6 +647,8 @@ $("btnSemua").onclick = function(){
 /* ---------- ekspor CSV / share ---------- */
 function csvCell(s){
   s = String(s == null ? "" : s);
+  /* cegah catatan/nama yang diawali = + - @ jadi formula di Sheet */
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
   return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 }
 $("btnExport").onclick = function(){
@@ -559,26 +664,35 @@ $("btnExport").onclick = function(){
           fmtQty(r.qty), r.unit, r.alasan, r.catatan, r.status,
           r.photo ? "ada" : "sudah terhapus"]);
       });
-      var csv = "﻿" + rows.map(function(row){
+      var csv = "\ufeff" + rows.map(function(row){
         return row.map(csvCell).join(";"); }).join("\r\n");
       var namaFile = "report-waste-" + dateKey(Date.now()) + ".csv";
-      var file = new File([csv], namaFile, { type: "text/csv" });
+      var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      var file = null;
+      try{ file = new File([blob], namaFile, { type: "text/csv" }); }catch(e){ file = null; }
       function tandai(){
         var ids = {}; list.forEach(function(r){ ids[r.id] = 1; });
         state.records.forEach(function(r){ if (ids[r.id]) r.status = "masuk form"; });
         save(LS_RECORDS, state.records); renderRiwayat();
       }
-      if (navigator.canShare && navigator.canShare({ files: [file] })){
-        navigator.share({ files: [file], title: "Report Waste" })
-          .then(function(){ tandai(); toast("CSV dibagikan ✓ Status: masuk form"); })
-          .catch(function(){ /* dibatalkan pengguna, status tidak berubah */ });
-      } else {
+      function unduh(){
         var a = document.createElement("a");
-        a.href = URL.createObjectURL(file); a.download = namaFile;
+        a.href = URL.createObjectURL(blob); a.download = namaFile;
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-        tandai(); toast("CSV terunduh ✓ Status: masuk form");
+        tandai(); toast("CSV terunduh \u2713 Status: masuk form");
       }
+      var bisaShare = false;
+      try{ bisaShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] })); }
+      catch(e){ bisaShare = false; }
+      if (bisaShare){
+        navigator.share({ files: [file], title: "Report Waste" })
+          .then(function(){ tandai(); toast("CSV dibagikan \u2713 Status: masuk form"); })
+          .catch(function(err){
+            /* dibatalkan pengguna: status tidak berubah. Gagal lain: unduh saja. */
+            if (!err || err.name !== "AbortError") unduh();
+          });
+      } else unduh();
     });
 };
 
@@ -589,7 +703,7 @@ function tampil(layar){
   $("screenRiwayat").classList.toggle("hidden", kamera);
   $("navKamera").className = kamera ? "on" : "";
   $("navRiwayat").className = kamera ? "" : "on";
-  if (!kamera){ stopStream(); renderRiwayat(); }
+  if (!kamera){ resetCameraUI(); renderRiwayat(); }
   window.scrollTo(0, 0);
 }
 $("navKamera").onclick = function(){ tampil("kamera"); };
