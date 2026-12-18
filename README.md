@@ -6,7 +6,12 @@ tanpa build step, siap deploy ke Vercel.
 ## Fitur
 
 - Layar Kamera fullscreen: kamera belakang HP (getUserMedia) atau Galeri,
-  frame panduan, foto wajib sebelum simpan, foto dikompres otomatis.
+  frame panduan, foto wajib sebelum simpan. Foto dikompres otomatis sampai
+  sekitar 90 KB per foto supaya localStorage browser (sekitar 5 MB) tidak
+  cepat penuh; pemakaian penyimpanan foto ditampilkan di layar Riwayat.
+  Kalau izin kamera browser ditolak, tombol berubah jadi Buka Kamera HP
+  (kamera bawaan HP lewat input file), dan foto galeri diluruskan
+  orientasinya (EXIF) supaya tidak miring.
 - Barang/kode: BO QUAN SA `PBB-GRG-023`, GA LUI `PBB-GRG-025`,
   NEM NUONG `PBB-GRG-020`, plus tambah barang manual (tersimpan di browser).
 - Qty dengan tombol −/+ dan satuan pcs / gram (desimal koma didukung).
@@ -47,5 +52,5 @@ langsung kebaca HP).
 ## Catatan kamera
 
 Kamera browser hanya jalan di HTTPS (Vercel sudah HTTPS) atau localhost.
-Kalau izin kamera ditolak/tidak tersedia, tombol kamera otomatis membuka
-kamera bawaan HP lewat input file.
+Kalau izin kamera ditolak/tidak tersedia, tombol berubah jadi Buka Kamera
+HP; ketuk sekali lagi untuk membuka kamera bawaan HP lewat input file.
