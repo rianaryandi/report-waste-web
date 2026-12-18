@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1e2f27">
+<meta name="theme-color" content="#1d2c23">
 <meta name="description" content="Ghost Report Waste PBB Mall Puri - struktur resmi waste-pbb, tanpa video buang">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%BB%3C/text%3E%3C/svg%3E">
 <title>Ghost Report Waste</title>
@@ -11,17 +11,17 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;width:100%;min-height:100dvh}
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#eef5ef;
-    background:#16241d;min-height:100dvh}
+    background:#121e16;min-height:100dvh}
   button{font:inherit;cursor:pointer;border:0;transition:transform .12s ease,opacity .15s ease}
   button:active{transform:scale(.97)}
   button:disabled{opacity:.45;cursor:default}
   .scr{display:none;width:100%;min-height:100dvh;flex-direction:column}
   .scr.active{display:flex}
-  .bar{display:flex;align-items:center;gap:8px;padding:14px 16px;flex-wrap:wrap;background:#1e2f27;border-bottom:1px solid rgba(255,255,255,.06)}
-  .brand{font-weight:800;letter-spacing:.04em;font-size:16px;margin-right:auto;color:#cfe0d4}.brand b{color:#fff}.brand small{color:#8aa695;font-weight:600;font-size:12px;margin-left:6px}
+  .bar{display:flex;align-items:center;gap:8px;padding:14px 16px;flex-wrap:wrap;background:#1d2c23;border-bottom:1px solid rgba(255,255,255,.06)}
+  .brand{font-weight:600;letter-spacing:.04em;font-size:16px;margin-right:auto;color:#9db3a4}.brand-right{margin-right:0;margin-left:auto;font-weight:500;color:#9db3a4}.brand b{color:#fff}.brand small{color:#8aa695;font-weight:600;font-size:12px;margin-left:6px}
   
   .chip{border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;
-    background:#2a3d33;color:#eef5ef;border:1px solid rgba(255,255,255,.10)}
+    background:#26382d;color:#eef5ef;border:1px solid rgba(255,255,255,.10)}
   .chip .bdg{background:#f5a623;color:#1c1c1c;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:900;margin-left:5px}
   .chip.cek,.chip.kamus{font-size:12.5px;padding:7px 11px;color:#b9cec0}
   /* ---- kamera ---- */
@@ -33,7 +33,7 @@
   .guide span{color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.6);
     padding:0 10px;margin-bottom:14px;text-align:center}
   .cam-msg{color:#d7e5db;text-align:center;padding:24px;line-height:1.6;z-index:1}
-  .cam-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#1e2f27;
+  .cam-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#1d2c23;
     padding:16px 20px calc(16px + env(safe-area-inset-bottom))}
   .side-btn{padding:13px 4px;font-weight:600;font-size:14.5px;text-align:left;color:#cfe0d4;min-width:104px;cursor:pointer}
   .side-btn.ghost{color:#9db8a8;text-align:right;font-size:13.5px;cursor:default}
@@ -43,44 +43,47 @@
   .form-body{flex:1;overflow-y:auto;padding:0 16px 16px}
   .preview{width:100%;max-height:34dvh;object-fit:cover;border-radius:18px;
     border:1px solid rgba(255,255,255,.14);display:block}
-  .lbl{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
-    color:#a9c9b4;margin:18px 0 8px}
-  .lbl small{color:#facc15;text-transform:none;letter-spacing:0}
-  .jenis,.grup,.reasons{display:grid;gap:8px}
+  .lbl{display:block;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+    color:#8b988e;margin:18px 0 8px}
+  .lbl small{color:#8b988e;font-weight:500;text-transform:none;letter-spacing:0}
+  .jenis,.grup{display:grid;gap:8px}
+  .reasons{display:flex;flex-wrap:wrap;gap:8px}
   .jenis{grid-template-columns:repeat(3,1fr)}
   .grup{grid-template-columns:repeat(2,1fr);margin-top:10px}
-  .reasons{grid-template-columns:repeat(2,1fr)}
-  .jenis button,.grup button,.reasons button{border-radius:16px;padding:13px 8px;font-weight:900;
-    font-size:13.5px;background:#22362b;color:#cfe0d4;border:1px solid rgba(255,255,255,.14);
+  .jenis button,.grup button,.reasons button{border-radius:12px;padding:13px 8px;font-weight:700;
+    font-size:13.5px;background:#1b2920;color:#f2f5f2;border:1px solid #2e4236;
     text-align:center;line-height:1.3}
-  .jenis button small,.grup button small,.reasons button small{display:block;font-weight:600;
-    font-size:11px;color:#9db8a8;margin-top:3px}
-  .jenis button.sel{background:#22a447;color:#fff;border:0}
-  .jenis button.sel small{color:#eafff0}
-  .grup button.sel{border-color:#f5a623;color:#fff;background:#2c4636}
+  .jenis button small,.grup button small,.reasons button small{display:block;font-weight:400;
+    font-size:11.5px;color:#98a69b;margin-top:3px}
+  .jenis button.sel{background:#3d2c11;color:#fff;border:1px solid #e09526}
+  .jenis button.sel small{color:#b7a98f}
+  .grup button.sel{border-color:#e09526;color:#fff;background:#3d2c11}
+  .grup button.sel small{color:#b7a98f}
   .grup button.off{opacity:.45}
-  .reasons button{border-radius:999px}.reasons button.sel{background:#f5a623;color:#1c1c1c;border:0}
-  .reasons button.sel small{color:#1c1c1c}
+  .reasons button{border-radius:12px;text-align:left;padding:11px 14px;font-weight:600;font-size:15px;flex:0 1 auto;max-width:100%}
+  .reasons button small{font-size:12.5px}
+  .reasons button.sel{background:#3d2c11;color:#fff;border:1px solid #e09526}
+  .reasons button.sel small{color:#b7a98f}
   input[type="text"],input[type="search"],input[type="date"],input[type="number"],textarea{
-    width:100%;font:inherit;color:#eef5ef;background:#1a2a21;
+    width:100%;font:inherit;color:#eef5ef;background:#1b2920;
     border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px 14px;outline:none}
   input:focus,textarea:focus{border-color:#f5a623}
-  input.ok{border-color:#22c55e}
-  .chosen{color:#4ade80;font-weight:800;font-size:13.5px;margin-top:8px;min-height:18px}
-  .tujuan{font-size:13px;font-weight:700;margin-top:4px;color:#fde68a}
+  input.ok{border-color:#35d05a}
+  .chosen{color:#35d05a;font-weight:800;font-size:13.5px;margin-top:8px;min-height:18px}
+  .tujuan{font-size:13px;font-weight:700;margin-top:4px;color:#f5a623}
   .item-list{display:grid;gap:8px;margin-top:10px;max-height:46dvh;overflow-y:auto}
   .item-list button{text-align:left;border-radius:14px;padding:12px 14px;font-weight:800;font-size:14.5px;
-    background:#22362b;color:#eef5ef;border:1px solid rgba(255,255,255,.12);line-height:1.35}
-  .item-list button small{display:block;color:#a9c9b4;font-weight:600;font-size:12px;margin-top:2px}
-  .item-list .fq{color:#facc15;font-size:12px}
+    background:#1b2920;color:#eef5ef;border:1px solid rgba(255,255,255,.12);line-height:1.35}
+  .item-list button small{display:block;color:#9db3a4;font-weight:600;font-size:12px;margin-top:2px}
+  .item-list .fq{color:#f5a623;font-size:12px}
   .tj{font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 8px;margin-right:4px}
-  .tj-waste{background:#451a03;color:#fbbf24}.tj-trimmingan{background:#14532d;color:#4ade80}
-  .tj-ke_pho{background:#14532d;color:#4ade80}.tj-jual_besok{background:#451a03;color:#fbbf24}
+  .tj-waste{background:#451a03;color:#f5a623}.tj-trimmingan{background:#14532d;color:#35d05a}
+  .tj-ke_pho{background:#14532d;color:#35d05a}.tj-jual_besok{background:#451a03;color:#f5a623}
   .tj-belum{background:#2a3d33;color:#b9cec0}
   .note{color:#9db8a8;font-size:12.5px;line-height:1.55;margin-top:8px}
-  .pack-box{margin-top:14px;border:1px solid rgba(250,204,21,.45);border-radius:16px;padding:14px;
+  .pack-box{margin-top:14px;border:1px solid rgba(224,149,38,.55);border-radius:16px;padding:14px;
     background:rgba(69,26,3,.35)}
-  .pack-title{font-weight:900;color:#fde68a;margin-bottom:10px;font-size:14px}
+  .pack-title{font-weight:800;color:#f5a623;margin-bottom:10px;font-size:14px}
   .pack-row{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13.5px}
   .pack-row span:first-child{flex:1}
   .pack-row input{width:110px;text-align:center}
@@ -88,60 +91,60 @@
   .qty-row input{flex:1;text-align:center;font-size:22px;font-weight:900;padding:14px 8px}
   .uom{font-weight:900;color:#f5a623;min-width:52px;font-size:16px}
   .form-foot{position:sticky;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
-    background:#1e2f27;border-top:1px solid rgba(255,255,255,.12)}
+    background:#16241d;border-top:1px solid rgba(255,255,255,.12)}
   .btn-save{width:100%;padding:17px;border-radius:14px;letter-spacing:.05em;font-weight:900;font-size:16px;color:#fff;
     background:#22a447;box-shadow:0 10px 26px rgba(34,164,71,.35)}
-  .btn-save:disabled{background:#33503f;box-shadow:none}
+  .btn-save:disabled{background:#2c3a31;color:#7f8d82;box-shadow:none;opacity:1}
   /* ---- riwayat / cek / kamus ---- */
   .hist-filter{display:flex;gap:8px;padding:0 16px 10px}
   .hist-filter input[type="date"]{flex:1.1}.hist-filter input[type="search"]{flex:1.6}
-  .sum{padding:0 16px 6px;color:#a9c9b4;font-size:13px;line-height:1.6}
+  .sum{padding:0 16px 6px;color:#9db3a4;font-size:13px;line-height:1.6}
   .list-body{flex:1;overflow-y:auto;padding:6px 16px 16px}
-  .day{font-weight:900;color:#fbbf24;margin:16px 2px 10px;font-size:15px}
+  .day{font-weight:800;color:#f5a623;margin:16px 2px 10px;font-size:15px}
   .rec{display:flex;gap:12px;width:100%;text-align:left;align-items:flex-start;
-    background:#1e2f27;border:1px solid rgba(255,255,255,.12);
-    border-radius:18px;padding:12px;margin-bottom:10px;color:#eef5ef}
+    background:#1b2920;border:1px solid #2e4236;
+    border-radius:14px;padding:12px;margin-bottom:10px;color:#eef5ef}
   .rec img,.rec .nophoto{width:74px;height:74px;border-radius:14px;object-fit:cover;flex:0 0 auto;
     background:#16241d;display:grid;place-items:center;color:#8aa695;font-size:11px;text-align:center;padding:6px}
   .rec .main{flex:1;min-width:0}
   .rec .name{font-weight:900;font-size:15px;line-height:1.35}
-  .rec .meta{color:#a9c9b4;font-size:12.5px;margin-top:3px;line-height:1.5;word-break:break-word}
+  .rec .meta{color:#9db3a4;font-size:12.5px;margin-top:3px;line-height:1.5;word-break:break-word}
   .tag{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:3px 8px;
     margin-right:6px;vertical-align:2px}
-  .tag-waste{background:#451a03;color:#fbbf24}.tag-sisa{background:#451a03;color:#fbbf24}
-  .tag-fresh{background:#14532d;color:#4ade80}.tag-menu{background:#14532d;color:#4ade80}
+  .tag-waste{background:#451a03;color:#f5a623}.tag-sisa{background:#451a03;color:#f5a623}
+  .tag-fresh{background:#14532d;color:#35d05a}.tag-menu{background:#14532d;color:#35d05a}
   .status{font-size:12.5px;font-weight:800;margin-top:4px}
-  .st-wait{color:#facc15}.st-done{color:#4ade80}
+  .st-wait{color:#f5a623}.st-done{color:#35d05a}
   .rec .pick{width:26px;height:26px;flex:0 0 auto;accent-color:#f5a623;margin-top:4px}
   .empty-list{text-align:center;color:#9db8a8;padding:36px 16px;line-height:1.6}
   .list-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));
-    background:#1e2f27;border-top:1px solid rgba(255,255,255,.12);
+    background:#16241d;border-top:1px solid rgba(255,255,255,.12);
     color:#9db8a8;font-size:12.5px;line-height:1.55}
   .sel-bar{display:flex;align-items:center;gap:12px;padding:10px 16px;
-    background:#22362b;border-top:1px solid rgba(255,255,255,.14)}
+    background:#1b2920;border-top:1px solid rgba(255,255,255,.14)}
   .sel-bar span{flex:1;font-weight:800;font-size:13.5px}
   .sel-bar button{border-radius:999px;padding:12px 20px;font-weight:900;color:#fff;
     background:#22a447}
   .cek-act{display:flex;gap:8px;margin-top:10px}
   .cek-act button{flex:1;border-radius:999px;padding:12px;font-weight:900;font-size:13.5px}
-  .btn-ok{background:linear-gradient(90deg,#15803d,#22c55e);color:#fff}
+  .btn-ok{background:#22a447;color:#fff}
   .btn-del{background:rgba(69,10,10,.85);color:#fecaca;border:1px solid rgba(239,68,68,.45)}
   .kamus-form{padding:0 16px 8px;display:grid;gap:10px}
   .hidden{display:none!important}
   .modal-wrap{position:fixed;inset:0;z-index:50;background:rgba(2,8,18,.72);
     display:none;place-items:center;padding:20px}
   .modal-wrap.show{display:grid}
-  .modal{width:100%;max-width:420px;background:#1e2f27;border:1px solid rgba(255,255,255,.16);
+  .modal{width:100%;max-width:420px;background:#1d2c23;border:1px solid rgba(255,255,255,.16);
     border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
   .modal h2{margin:0 0 10px;font-size:18px}
   .modal p{color:#cfe0d4;line-height:1.55;margin:0 0 16px;font-size:14.5px;white-space:pre-line}
   .modal img{width:100%;border-radius:14px;margin-bottom:12px;max-height:42dvh;object-fit:cover}
   .row{display:flex;gap:10px}.row>*{flex:1}
   .btn{border-radius:999px;padding:14px 16px;font-weight:800;font-size:15px;
-    background:#22362b;color:#eef5ef;border:1px solid rgba(255,255,255,.16)}
+    background:#1b2920;color:#eef5ef;border:1px solid rgba(255,255,255,.16)}
   .btn-primary{background:#22a447;color:#fff;border:0}
   .toast{position:fixed;left:16px;right:16px;bottom:104px;z-index:60;text-align:center;
-    background:#0d2b1d;border:1px solid #22c55e;color:#bbf7d0;font-weight:700;
+    background:#0d2b1d;border:1px solid #35d05a;color:#d9f5df;font-weight:700;
     border-radius:14px;padding:13px 16px;display:none}
   .toast.err{background:#3a0d12;border-color:#ef4444;color:#fecaca}
   .toast.show{display:block}
@@ -177,7 +180,7 @@
 <section id="scr-form" class="scr">
   <header class="bar">
     <button id="btn-back" class="chip" type="button">← Ulang foto</button>
-    <span class="brand">Catat waste</span>
+    <span class="brand brand-right">Catat waste</span>
   </header>
   <div class="form-body">
     <img id="preview" class="preview" alt="Foto waste">
@@ -185,7 +188,7 @@
     <div id="jenis" class="jenis"></div>
     <div id="grup" class="grup hidden"></div>
     <label class="lbl" id="item-lbl">Nama barang <small>wajib · ketuk dari daftar</small></label>
-    <input id="item-search" type="search" placeholder="mis. kulit bombay, cabe rawit busuk…" autocomplete="off">
+    <input id="item-search" type="search" placeholder="cari nama barang…" autocomplete="off">
     <div id="item-chosen" class="chosen"></div>
     <div id="tujuan-note" class="tujuan"></div>
     <div id="item-list" class="item-list"></div>
@@ -521,6 +524,8 @@ function renderJenis(){
   renderGrup();renderItems($("item-search").value.trim());tujuanNote();}
 function renderGrup(){
   var box=$("grup");box.innerHTML="";
+  var needGrup=cur.jenis==="WASTE"&&!cur.grup;
+  $("item-search").classList.toggle("hidden",needGrup);
   box.classList.toggle("hidden",cur.jenis!=="WASTE");
   if(cur.jenis!=="WASTE"){
     $("item-search").placeholder="cari menu, mis. cha gio…";return;}
@@ -553,9 +558,7 @@ function wordHit(hay,w){
   return !!alt&&alt.some(function(a){return hay.indexOf(a)>=0;});}
 function renderItems(q){
   var box=$("item-list");box.innerHTML="";
-  if(!cur||(cur.jenis==="WASTE"&&!cur.grup)){
-    box.innerHTML='<div class="note">Pilih kelompok dulu: Sayur / Frozen-protein / Menu jadi / Lainnya.</div>';
-    return;}
+  if(!cur||(cur.jenis==="WASTE"&&!cur.grup)){box.innerHTML="";return;}
   q=(q||"").toLowerCase();
   var words=q?q.split(/\s+/):[];
   var jenis=ej();
