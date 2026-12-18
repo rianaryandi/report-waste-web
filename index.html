@@ -75,8 +75,8 @@
   .item-list .fq{color:#facc15;font-size:12px}
   .tj{font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 8px;margin-right:4px}
   .tj-waste{background:#451a03;color:#fbbf24}.tj-trimmingan{background:#14532d;color:#4ade80}
-  .tj-ke_pho{background:#172554;color:#93c5fd}.tj-jual_besok{background:#3b0764;color:#d8b4fe}
-  .tj-belum{background:#334155;color:#cbd5e1}
+  .tj-ke_pho{background:#14532d;color:#4ade80}.tj-jual_besok{background:#451a03;color:#fbbf24}
+  .tj-belum{background:#2a3d33;color:#b9cec0}
   .note{color:#9db8a8;font-size:12.5px;line-height:1.55;margin-top:8px}
   .pack-box{margin-top:14px;border:1px solid rgba(250,204,21,.45);border-radius:16px;padding:14px;
     background:rgba(69,26,3,.35)}
@@ -102,14 +102,14 @@
     background:#1e2f27;border:1px solid rgba(255,255,255,.12);
     border-radius:18px;padding:12px;margin-bottom:10px;color:#eef5ef}
   .rec img,.rec .nophoto{width:74px;height:74px;border-radius:14px;object-fit:cover;flex:0 0 auto;
-    background:#16241d;display:grid;place-items:center;color:#5b82a3;font-size:11px;text-align:center;padding:6px}
+    background:#16241d;display:grid;place-items:center;color:#8aa695;font-size:11px;text-align:center;padding:6px}
   .rec .main{flex:1;min-width:0}
   .rec .name{font-weight:900;font-size:15px;line-height:1.35}
   .rec .meta{color:#a9c9b4;font-size:12.5px;margin-top:3px;line-height:1.5;word-break:break-word}
   .tag{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:3px 8px;
     margin-right:6px;vertical-align:2px}
-  .tag-waste{background:#451a03;color:#fbbf24}.tag-sisa{background:#3b0764;color:#d8b4fe}
-  .tag-fresh{background:#14532d;color:#4ade80}.tag-menu{background:#172554;color:#93c5fd}
+  .tag-waste{background:#451a03;color:#fbbf24}.tag-sisa{background:#451a03;color:#fbbf24}
+  .tag-fresh{background:#14532d;color:#4ade80}.tag-menu{background:#14532d;color:#4ade80}
   .status{font-size:12.5px;font-weight:800;margin-top:4px}
   .st-wait{color:#facc15}.st-done{color:#4ade80}
   .rec .pick{width:26px;height:26px;flex:0 0 auto;accent-color:#f5a623;margin-top:4px}
@@ -157,8 +157,6 @@
   <header class="bar">
     <span class="brand">WASTE · <b>MALLPURI</b><small>v51</small></span>
     <button id="btn-list" class="chip" type="button">Riwayat <span class="bdg" id="badge">0</span></button>
-    <button id="btn-cek" class="chip cek" type="button">Cek waste <span class="bdg" id="cbadge">0</span></button>
-    <button id="btn-kamus" class="chip kamus" type="button">Usulan kamus <span class="bdg" id="kbadge">0</span></button>
   </header>
   <div class="viewfinder">
     <video id="video" playsinline muted autoplay class="hidden"></video>
@@ -223,6 +221,10 @@
     <span class="brand">Riwayat waste</span>
     <button id="hist-pilih" class="chip" type="button">Pilih</button>
   </header>
+  <div class="hist-filter" style="padding-top:10px">
+    <button id="btn-cek" class="chip cek" type="button">Cek waste <span class="bdg" id="cbadge">0</span></button>
+    <button id="btn-kamus" class="chip kamus" type="button">Usulan kamus <span class="bdg" id="kbadge">0</span></button>
+  </div>
   <div class="hist-filter">
     <input id="hist-date" type="date" aria-label="Tanggal">
     <input id="hist-q" type="search" placeholder="Cari barang / kode / alasan" autocomplete="off">
@@ -243,7 +245,7 @@
 <!-- LAYAR 4: CEK WASTE -->
 <section id="scr-cek" class="scr">
   <header class="bar">
-    <button id="btn-cek-back" class="chip" type="button">← Kamera</button>
+    <button id="btn-cek-back" class="chip" type="button">← Riwayat</button>
     <span class="brand">Cek waste</span>
     <button id="btn-cek-reload" class="chip" type="button">Muat ulang</button>
   </header>
@@ -257,7 +259,7 @@
 <!-- LAYAR 5: USULAN KAMUS (owner) -->
 <section id="scr-kamus" class="scr">
   <header class="bar">
-    <button id="btn-kamus-back" class="chip" type="button">← Kamera</button>
+    <button id="btn-kamus-back" class="chip" type="button">← Riwayat</button>
     <span class="brand">Usulan kamus (owner)</span>
   </header>
   <div id="kamus-sum" class="sum"></div>
@@ -414,8 +416,8 @@ $("btn-list").onclick=function(){show("scr-list");};
 $("btn-cek").onclick=function(){show("scr-cek");};
 $("btn-kamus").onclick=function(){show("scr-kamus");};
 $("btn-list-back").onclick=function(){show("scr-cam");startCamera();};
-$("btn-cek-back").onclick=function(){show("scr-cam");startCamera();};
-$("btn-kamus-back").onclick=function(){show("scr-cam");startCamera();};
+$("btn-cek-back").onclick=function(){show("scr-list");};
+$("btn-kamus-back").onclick=function(){show("scr-list");};
 $("btn-cek-reload").onclick=function(){renderCek();toast("Cek waste dimuat ulang.");};
 
 /* ---------- kamera ---------- */
